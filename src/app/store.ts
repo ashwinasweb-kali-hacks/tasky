@@ -78,7 +78,7 @@ export function newTask(title: string, defaults: Partial<Task> = {}): Task {
   const now = Date.now()
   return {
     id: uid(),
-    title,
+    title: title.trim().slice(0, 200),
     notes: '',
     done: false,
     starred: false,
@@ -211,12 +211,21 @@ export function nextDue(task: Task): string {
 export function reducer(state: State, action: Action): State {
   switch (action.type) {
     case 'add':
+      if (!action.task.title.trim()) return state
       return { ...state, tasks: [...state.tasks, action.task] }
-    case 'update':
+    case 'update': {
+      // A padded title is trimmed; an empty one is ignored, so a task can never become nameless.
+      const patch = { ...action.patch }
+      if (typeof patch.title === 'string') {
+        const title = patch.title.trim().slice(0, 200)
+        if (title) patch.title = title
+        else delete patch.title
+      }
       return {
         ...state,
-        tasks: state.tasks.map((t) => (t.id === action.id ? { ...t, ...action.patch } : t)),
+        tasks: state.tasks.map((t) => (t.id === action.id ? { ...t, ...patch } : t)),
       }
+    }
     case 'toggle': {
       const task = state.tasks.find((t) => t.id === action.id)
       if (!task) return state
@@ -294,6 +303,8 @@ export function reducer(state: State, action: Action): State {
       return { ...state, prefs: { ...state.prefs, ...action.patch } }
     case 'replace':
       return action.state
+    default:
+      return state
   }
 }
 
