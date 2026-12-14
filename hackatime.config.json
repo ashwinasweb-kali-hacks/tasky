@@ -3,8 +3,10 @@
   "fragment_target": 3020,
   "invite_cost_fragments": 500,
   "budget": "laptop-only-3020",
+  "hoursPerWeek": 32,
+  "targetDate": "2027-02-12",
+  "reassessOn": "2027-01-10",
   "approved_hours": 0,
   "approved_fragments": 0,
-  "hours_per_week": 15,
   "tracked_start": "2026-12-01"
 }

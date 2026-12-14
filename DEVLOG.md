@@ -74,11 +74,23 @@ real action names in `src/app/store.test.ts`. 17 tests.
 `bun test src` → 17 pass, 0 fail. `bun run typecheck` → clean. Added
 `@types/bun` so tsc reads `bun:test`, and a `test` script.
 
+**Decisions I made in the reducer (so a later session does not guess)**
+
+- `update` with a blank or space-only title **keeps the previous title**. It does
+  not clear it and does not throw.
+- `newTask` **truncates silently at 200 characters** after trimming. It does not
+  throw. `add` still refuses a task whose title is empty after the trim.
+- An action the reducer does not know returns the same state object. `default`
+  sits after `replace`, the last real case, so no case is swallowed.
+
 **Next session (start here)**
 
-1. `bun run build`, then start the dev server and click through the add bar with
-   a padded title, to confirm the trim shows in the UI (20 min).
-2. Add `src/lib/quickAdd.test.ts`: `#tag`, `!high` and the `!!!` shortcut
+1. UI check first, before any more code. Start the dev server and try three
+   things: a padded title, a blank title, and an edit to spaces. Confirm each
+   behaves as above (10 min).
+2. In the same sitting, check that new heartbeats land under `Tasky`: run
+   `bun run hours` (5 min).
+3. Add `src/lib/quickAdd.test.ts`: `#tag`, `!high` and the `!!!` shortcut
    (40 min).
-3. Fix what those tests find (30 min).
-4. Update TRACKER and this log (15 min).
+4. Fix what those tests find (30 min).
+5. Update TRACKER and this log (15 min).

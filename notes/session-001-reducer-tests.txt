@@ -1,3 +1,8 @@
+CORRECTION: this brief targets `src/state/reducer.test.ts`. That path never
+existed in this repo. The suite lives in `src/app/store.test.ts` and uses the
+real action names (`add`, `update`, `toggle`, `remove`). The text below is the
+original brief, kept for the record only.
+
 SESSION 001 — Tasky reducer tests (original brief, kept for the record)
 
 This file arrived as a ready-made test suite for a reducer with `items`,

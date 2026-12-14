@@ -51,6 +51,9 @@ async function fetchSummaries(key, start, end) {
   return out
 }
 
+const daysBetween = (a, b) =>
+  Math.round((new Date(`${b}T00:00:00Z`).getTime() - new Date(`${a}T00:00:00Z`).getTime()) / 864e5)
+
 function addDays(dateStr, n) {
   const d = new Date(`${dateStr}T00:00:00Z`)
   d.setUTCDate(d.getUTCDate() + n)
@@ -91,9 +94,19 @@ const targetFragments = cfg.fragment_target
 const targetHours = targetFragments / perHour
 const approvedHours = cfg.approved_hours ?? 0
 const remainingHours = Math.max(0, targetHours - approvedHours)
-const weeksLeft = cfg.hours_per_week > 0 ? remainingHours / cfg.hours_per_week : Infinity
-const finish = Number.isFinite(weeksLeft) ? addDays(today(), Math.ceil(weeksLeft * 7)) : 'unknown'
+const weeksToTarget = Math.max(1, Math.round(daysBetween(today(), cfg.targetDate) / 7 * 10) / 10)
+const requiredPerWeek = remainingHours / weeksToTarget
 const recentPerWeek = (recent.seconds / 3600 / 14) * 7
+// What the current pace actually delivers by the target date, and the gap.
+const projectedHours = approvedHours + recentPerWeek * weeksToTarget
+const shortfallHours = Math.max(0, targetHours - projectedHours)
+const shortfallFragments = Math.round(shortfallHours * perHour)
+const weeksAtPace = recentPerWeek > 0 ? remainingHours / recentPerWeek : Infinity
+const finish =
+  !Number.isFinite(weeksAtPace) || weeksAtPace * 7 > 1825
+    ? 'not within 5 years at this pace'
+    : addDays(today(), Math.ceil(weeksAtPace * 7))
+const reassessDue = today() >= cfg.reassessOn
 
 const projectRows = all.byProject.map(
   ([name, secs]) => `| ${name} | ${h(secs)} h | ${Math.floor((secs / 3600) * perHour)} |`,
@@ -105,10 +118,11 @@ Generated ${new Date().toISOString().replace('T', ' ').slice(0, 16)} UTC, range 
 
 ${table(projectRows)}
 
-- Last 14 days: **${h(recent.seconds)} h** tracked, which is **${recentPerWeek.toFixed(1)} h/week**.
 - Hours approved by a reviewer: **${approvedHours} h**. Banked fragments: **${cfg.approved_fragments ?? 0}** of ${targetFragments}.
-- Left to approve: **${remainingHours.toFixed(1)} h** (${(targetFragments - (cfg.approved_fragments ?? 0)).toLocaleString('en-US')} fragments).
-- At ${cfg.hours_per_week} h/week planned (${recentPerWeek.toFixed(1)} h/week actual): about ${Math.ceil(weeksLeft)} weeks, finish near **${finish}**.
+- Left to approve: **${remainingHours.toFixed(1)} h** (${(targetFragments - (cfg.approved_fragments ?? 0)).toLocaleString('en-US')} fragments), in **${weeksToTarget} weeks**.
+- Needed pace: **${requiredPerWeek.toFixed(1)} h/week** to reach ${cfg.targetDate}.
+- Last 14 days: **${h(recent.seconds)} h** tracked → **${recentPerWeek.toFixed(1)} h/week**. At that pace the target date arrives with **${shortfallHours.toFixed(1)} h short** (${shortfallFragments.toLocaleString('en-US')} fragments).
+- Projected finish at the current pace: **${finish}**. Reassess on ${cfg.reassessOn}${reassessDue ? ' — **due now**' : ''}.
 <!-- AUTO:end -->`
 
 mkdirSync(dirname(DATA), { recursive: true })
@@ -133,5 +147,7 @@ writeFileSync(TRACKER, next)
 
 console.log(`Tracked since ${cfg.tracked_start}: ${h(all.seconds)} h (${all.seconds} s)`)
 console.log(`Last 14 days: ${h(recent.seconds)} h → ${recentPerWeek.toFixed(1)} h/week`)
+console.log(`Needed: ${requiredPerWeek.toFixed(1)} h/week for the next ${weeksToTarget} weeks (target ${cfg.targetDate})`)
+console.log(`Shortfall at the current pace: ${shortfallHours.toFixed(1)} h / ${shortfallFragments} fragments`)
 console.log(`By project: ${all.byProject.map(([n, s]) => `${n}=${h(s)}h`).join(', ') || '(none)'}`)
 console.log(`Wrote ${DATA} and the AUTO block in TRACKER.md`)
