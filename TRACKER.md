@@ -33,17 +33,21 @@ as projects start.
 - **0.10 h on 2026-12-14** sits under the Hackatime project `arcade-game`, not
   `Tasky`. Do not count it for Tasky. Rename it in the dashboard, or leave it
   listed here when I submit.
-- **No heartbeats arrived after 16:13 UTC on 2026-12-14**, through about 1.5 h of
-  real work. No editor plugin is installed on this machine: no
-  `~/.vscode/extensions`, no `~/.cursor/extensions`, no `wakatime` on PATH.
-  Time is not being recorded right now. Fix this before any more code.
+- **The tracker is Antigravity IDE**, not VS Code. The plugin is there:
+  `~/.antigravity-ide/extensions/hackatime.hackatime-time-tracker-30.2.2007`.
+  The WakaTime CLI is at `~/.wakatime/wakatime-cli-windows-amd64.exe` (v2.28.5)
+  and it answers `--today` with 6m, so the key and the endpoint are good.
+- **Last heartbeat sent: 20:58 local, 15:28 UTC on 2026-12-14.** Nothing after
+  that, through about 2 h of work. The likely reason: this project is not open
+  in Antigravity, so no keystrokes reach the plugin. Edits made from a chat
+  window do not count. Open the folder in Antigravity and type there.
 
 ## Check
 
 `bun run hours` — pulls Hackatime and rewrites the AUTO block below.
 
 <!-- AUTO:start — written by scripts/hackatime.mjs, run `bun run hours` -->
-Generated 2026-12-14 16:25 UTC, range 2026-12-01 → 2026-12-14.
+Generated 2026-12-14 16:28 UTC, range 2026-12-01 → 2026-12-14.
 
 | Project | Tracked | Fragments expected |
 | --- | --- | --- |

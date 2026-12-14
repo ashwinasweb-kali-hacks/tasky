@@ -70,6 +70,9 @@ export type Action =
 
 export const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4)
 
+/** Trim, then cap at 200 characters without splitting an emoji in half. */
+export const capTitle = (raw: string) => Array.from(raw.trim()).slice(0, 200).join('')
+
 const TONE_SET = new Set<Tone>(['inbox', 'today', 'upcoming', 'starred', 'teal', 'rose', 'green', 'slate'])
 const SCENE_SET = new Set<SceneId>(SCENES.map((s) => s.id))
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
@@ -78,7 +81,7 @@ export function newTask(title: string, defaults: Partial<Task> = {}): Task {
   const now = Date.now()
   return {
     id: uid(),
-    title: title.trim().slice(0, 200),
+    title: capTitle(title),
     notes: '',
     done: false,
     starred: false,
@@ -210,14 +213,17 @@ export function nextDue(task: Task): string {
 
 export function reducer(state: State, action: Action): State {
   switch (action.type) {
-    case 'add':
-      if (!action.task.title.trim()) return state
-      return { ...state, tasks: [...state.tasks, action.task] }
+    case 'add': {
+      // The invariant lives where the state changes: any caller can build a task.
+      const title = capTitle(action.task.title ?? '')
+      if (!title) return state
+      return { ...state, tasks: [...state.tasks, { ...action.task, title }] }
+    }
     case 'update': {
       // A padded title is trimmed; an empty one is ignored, so a task can never become nameless.
       const patch = { ...action.patch }
       if (typeof patch.title === 'string') {
-        const title = patch.title.trim().slice(0, 200)
+        const title = capTitle(patch.title)
         if (title) patch.title = title
         else delete patch.title
       }

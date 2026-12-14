@@ -94,3 +94,37 @@ real action names in `src/app/store.test.ts`. 17 tests.
    (40 min).
 4. Fix what those tests find (30 min).
 5. Update TRACKER and this log (15 min).
+
+---
+
+## Session 003 — 2026-12-14 (UI check and the tracker question)
+
+**Found the tracker.** It is Antigravity IDE. The Hackatime extension is already
+installed there (`~/.antigravity-ide/extensions/hackatime.hackatime-time-tracker-30.2.2007`),
+and the WakaTime CLI answers `--today` with 6m. So the key and the endpoint are
+fine. The last heartbeat was sent at 20:58 local (15:28 UTC). Nothing since.
+That means the window I am typing in is not the one with the plugin. Edits from
+a chat window make no heartbeats.
+
+**Moved the title cap into `add`.** A caller could build a task without
+`newTask` and push a 5,000-character title past the limit. Now the reducer trims
+and caps, so the rule lives where the state changes. `newTask` still trims for
+the UI's benefit. The cap counts characters, not UTF-16 units, so an emoji is
+never cut in half. Two new tests cover both (19 total).
+
+**Pace:** `hoursPerWeek` is 35, target date stays 2027-02-12. The script wants
+35.1 h/week anyway, so 32 was already behind the date.
+
+**UI check, done.** In the running app I added `"   padded title   "` and it
+stored as `"padded title"`. I added `"   "` and no task appeared. I edited a
+title to five spaces and it kept `"padded title"`. All three behave as the
+reducer tests say. The test task was deleted afterwards.
+
+**Next session (start here)**
+
+1. Open this folder in Antigravity IDE and type in `src/app/store.ts` for two
+   minutes, then run `bun run hours` (10 min).
+2. Confirm the new time lands under `Tasky`, not `arcade-game` (5 min).
+3. `src/lib/quickAdd.test.ts`: `#tag`, `!high`, `!!!` (40 min).
+4. Fix what those tests find (30 min).
+5. Update TRACKER and this log (15 min).

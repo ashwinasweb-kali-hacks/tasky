@@ -44,6 +44,22 @@ describe('reducer', () => {
     expect(newTask('  padded  ').title).toBe('padded')
   })
 
+  test('add caps a long title even when the caller skips newTask', () => {
+    const before = seed()
+    const raw = { ...newTask('short'), title: 'x'.repeat(5000) }
+    const next = reducer(before, { type: 'add', task: raw })
+    expect(next.tasks.at(-1)!.title).toHaveLength(200)
+  })
+
+  test('the cap does not split an emoji', () => {
+    const before = seed()
+    const raw = { ...newTask('short'), title: '🌱'.repeat(250) }
+    const next = reducer(before, { type: 'add', task: raw })
+    // 200 whole emoji = 400 UTF-16 code units. A split pair would be 401.
+    expect(next.tasks.at(-1)!.title.length).toBe(400)
+    expect(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])/.test(next.tasks.at(-1)!.title)).toBe(false)
+  })
+
   test('update changes one task and leaves the rest alone', () => {
     const before = seed()
     const id = before.tasks[0].id
