@@ -82,3 +82,21 @@ project" prompt for `D:\files`.
 
 I do not touch `heartbeats_last_sent_at` by hand. It is the only honest signal
 of when the plugin last talked to Hackatime.
+
+## Session 4 — switching the guard off
+
+`exclude_unknown_project` was `true`, and the only open window was `D:\files`,
+which is exactly the folder with a dismissed "unknown project" prompt. That
+pair can drop beats without a word. So I set it to `false` in
+`~/.wakatime.cfg` (a backup is at `~/.wakatime.cfg.bak`) and cleared
+dismissedProjects in Antigravity's `User/settings.json`. Now an unnamed folder
+asks for a name instead of going quiet.
+
+I opened this repo in Antigravity from the command line. The app still shows
+`D:\files` as its last active window, so I have no proof the new window took.
+I typed nothing there on purpose: beats have to come from my own work, and
+beats I could trigger from a script would be fake hours.
+
+Nothing moved yet: `--today` is still 6m, and `heartbeats_last_sent_at` is
+still 20:58 local. The repo is not inside `D:\files`, so the game folder must
+not be the only window open while I work on Tasky.

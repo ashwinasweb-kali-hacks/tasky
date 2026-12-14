@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 
 import { addDays, todayKey } from '../lib/dates'
-import { capTitle, newTask, reducer, seedState, type State, type Task } from './store'
+import { newTask, reducer, seedState, type State, type Task } from './store'
 
 const seed = (): State => ({
   ...seedState(),
@@ -51,11 +51,14 @@ describe('reducer', () => {
     expect(next.tasks.at(-1)!.title).toHaveLength(200)
   })
 
-  test('capTitle is idempotent on an already capped title', () => {
-    const once = capTitle('y'.repeat(250))
-    expect(capTitle(once)).toBe(once)
-    // 200 characters stay 200 through a second pass, e.g. add then update.
-    expect(capTitle(once)).toHaveLength(200)
+  test('a capped title survives add then update', () => {
+    // The app reaches the cap twice: once through add, once through an edit.
+    const long = 'z'.repeat(250)
+    const added = reducer(seed(), { type: 'add', task: newTask('short', { title: long }) })
+    const id = added.tasks.at(-1)!.id
+    const updated = reducer(added, { type: 'update', id, patch: { title: long } })
+    expect(added.tasks.at(-1)!.title).toHaveLength(200)
+    expect(updated.tasks.at(-1)!.title).toBe(added.tasks.at(-1)!.title)
   })
 
   test('the cap does not split an emoji', () => {

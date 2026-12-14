@@ -31,8 +31,8 @@ as projects start.
 ### Known misattribution
 
 - **0.10 h on 2026-12-14** sits under the Hackatime project `arcade-game`, not
-  `Tasky`. Do not count it for Tasky. Rename it in the dashboard, or leave it
-  listed here when I submit.
+  `Tasky`. That is real game work, typed in `D:\files`, not leftover history.
+  Count it as game hours, never as Tasky hours.
 - **The tracker is Antigravity IDE**, not VS Code. The plugin is there:
   `~/.antigravity-ide/extensions/hackatime.hackatime-time-tracker-30.2.2007`.
   The WakaTime CLI is at `~/.wakatime/wakatime-cli-windows-amd64.exe` (v2.28.5)
