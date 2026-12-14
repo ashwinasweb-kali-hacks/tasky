@@ -28,6 +28,27 @@ Submitted is not banked. Only the "approved" column counts.
 Planned portfolio: 6–10 projects of 15–60 hours each, mixed stacks. Add rows
 as projects start.
 
+### Tracked history before week 1 (Hackatime, 2026-01-01 → 2026-12-14)
+
+**17.64 h total, on 33 active days. None of it is approved.**
+
+| Project name in Hackatime | Hours | Real project? |
+| --- | --- | --- |
+| jarvis | 7.02 | maybe |
+| neon-vector-blaster | 5.27 | maybe |
+| scratch | 1.39 | no repo |
+| ARUMUGAM | 1.28 | ? |
+| index.html | 0.98 | junk name |
+| Temp, bin, tools, Omni, omni | 0.76 | junk name |
+| GTA6.Xbox…, windows-12 | 0.51 | not ours |
+| arcade-game | 0.10 | game, needs a repo |
+| 11 more names | 0.33 | junk or unknown |
+
+Only `jarvis` and `neon-vector-blaster` look like projects that could ship. The
+rest are single-file names, temp folders and a game copy. Do not put those hours
+on a submission: a reviewer opens each project and finds no repo, no README and
+no demo.
+
 ### Known misattribution
 
 - **0.10 h on 2026-12-14** sits under the Hackatime project `arcade-game`, not
@@ -56,7 +77,7 @@ as projects start.
 `bun run hours` — pulls Hackatime and rewrites the AUTO block below.
 
 <!-- AUTO:start — written by scripts/hackatime.mjs, run `bun run hours` -->
-Generated 2026-12-14 16:31 UTC, range 2026-12-01 → 2026-12-14.
+Generated 2026-12-14 16:46 UTC, range 2026-12-01 → 2026-12-14.
 
 | Project | Tracked | Fragments expected |
 | --- | --- | --- |
@@ -64,8 +85,8 @@ Generated 2026-12-14 16:31 UTC, range 2026-12-01 → 2026-12-14.
 | **Total, since 2026-12-01** | **0.10 h** | **1** |
 
 - Hours approved by a reviewer: **0 h**. Banked fragments: **0** of 3020.
-- Left to approve: **302.0 h** (3,020 fragments), in **8.6 weeks**.
-- Needed pace: **35.1 h/week** to reach 2027-02-12.
+- Left to approve: **302.0 h** (3,020 fragments), in **7.1 weeks**.
+- Needed pace: **42.5 h/week** to reach 2027-02-02.
 - Last 14 days: **0.10 h** tracked → **0.1 h/week**. At that pace the target date arrives with **301.6 h short** (3,016 fragments).
 - Projected finish at the current pace: **not within 5 years at this pace**. Reassess on 2027-01-10.
 <!-- AUTO:end -->
