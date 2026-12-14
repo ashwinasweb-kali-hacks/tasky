@@ -19,6 +19,10 @@ Then state, in one short paragraph: the project, the hours so far, and the
 - Every session must leave a running, committed increment.
 - At the end: update `TRACKER.md` (manual table), add a `DEVLOG.md` entry in the
   user's own voice, and write the next session's tasks into it.
+- In each DEVLOG entry, mark which parts the agent wrote and which parts the
+  user hand-wrote. Reviewers care about that line more than about keystrokes.
+- Agent file writes produce no heartbeats. Only a human typing in a tracked
+  editor window moves the clock. The agent hands over tasks; the user types them.
 - Run `bun run hours` (or `node scripts/hackatime.mjs`) to refresh the AUTO block
   with real Hackatime time. Tracked hours are not approved hours.
 

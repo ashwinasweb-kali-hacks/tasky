@@ -54,7 +54,7 @@ describe('reducer', () => {
   test('a capped title survives add then update', () => {
     // The app reaches the cap twice: once through add, once through an edit.
     const long = 'z'.repeat(250)
-    const added = reducer(seed(), { type: 'add', task: newTask('short', { title: long }) })
+    const added = reducer(seed(), { type: 'add', task: newTask(long) })
     const id = added.tasks.at(-1)!.id
     const updated = reducer(added, { type: 'update', id, patch: { title: long } })
     expect(added.tasks.at(-1)!.title).toHaveLength(200)
