@@ -38,16 +38,25 @@ as projects start.
   The WakaTime CLI is at `~/.wakatime/wakatime-cli-windows-amd64.exe` (v2.28.5)
   and it answers `--today` with 6m, so the key and the endpoint are good.
 - **Last heartbeat sent: 20:58 local, 15:28 UTC on 2026-12-14.** Nothing after
-  that, through about 2 h of work. The likely reason: this project is not open
-  in Antigravity, so no keystrokes reach the plugin. Edits made from a chat
-  window do not count. Open the folder in Antigravity and type there.
+  that, through about 2 h of work.
+- **Cause found:** Antigravity's last open folder is `D:\files`, not this
+  project. The window with the plugin has a different workspace in it. Edits
+  made from a chat window produce no heartbeats.
+- **Endpoint is correct:** `hackatime.apiUrl` is unset, so the extension uses
+  `https://hackatime.hackclub.com/api/hackatime/v1`. Nothing overrides it.
+- **Plugin settings:** only `hackatime.unknownProjectPrompt.dismissedProjects =
+  ["d:\\files"]`. No API key in the extension settings, so it falls back to
+  `~/.wakatime.cfg`.
+- **Fix to try:** open this folder in Antigravity, type, then compare
+  `bun run hours`, the mtime on `~/.wakatime/wakatime-internal.cfg`, and
+  `wakatime-cli --today`.
 
 ## Check
 
 `bun run hours` — pulls Hackatime and rewrites the AUTO block below.
 
 <!-- AUTO:start — written by scripts/hackatime.mjs, run `bun run hours` -->
-Generated 2026-12-14 16:28 UTC, range 2026-12-01 → 2026-12-14.
+Generated 2026-12-14 16:31 UTC, range 2026-12-01 → 2026-12-14.
 
 | Project | Tracked | Fragments expected |
 | --- | --- | --- |
