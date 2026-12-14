@@ -23,7 +23,7 @@ Submitted is not banked. Only the "approved" column counts.
 
 | Project | Status | Hours logged | Fragments expected | Submitted? | Approved? |
 | --- | --- | --- | --- | --- | --- |
-| Tasky (to-do app, React + Worker) | plus 0, not shipped | see AUTO block | — | no | no |
+| Tasky (to-do app, React + Worker) | building: 17 reducer tests green, build green, not shipped | see AUTO block | — | no | no |
 
 Planned portfolio: 6–10 projects of 15–60 hours each, mixed stacks. Add rows
 as projects start.

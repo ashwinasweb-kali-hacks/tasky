@@ -1,0 +1,9 @@
+SESSION 001 — Tasky reducer tests (original brief, kept for the record)
+
+This file arrived as a ready-made test suite for a reducer with `items`,
+`text` and `ADD_TODO`. Tasky's store is `src/app/store.ts`, with `tasks`,
+`title` and actions `add`, `update`, `toggle`, `remove`. The suite could not
+import, so the same 13 checks were rewritten against the real action names in
+`src/app/store.test.ts` (17 tests, add/edit/list/tag cases included).
+
+See DEVLOG.md, session 002, for what failed and what was fixed.
