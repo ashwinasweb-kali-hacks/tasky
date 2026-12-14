@@ -1,0 +1,10 @@
+{
+  "fragments_per_hour": 10,
+  "fragment_target": 3020,
+  "invite_cost_fragments": 500,
+  "budget": "laptop-only-3020",
+  "approved_hours": 0,
+  "approved_fragments": 0,
+  "hours_per_week": 15,
+  "tracked_start": "2026-12-01"
+}

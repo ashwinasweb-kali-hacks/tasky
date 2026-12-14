@@ -1,0 +1,84 @@
+# DEVLOG
+
+My notes. One entry per session: what I tried, what broke, what is next.
+
+---
+
+## Session 001 — 2026-12-14
+
+**Project:** Tasky (this repo). **Hours:** see TRACKER.
+
+**What I did**
+
+- Checked that Hackatime is live for me. The API answered: 371 s tracked today.
+  The editor plugin already writes to `~/.wakatime.cfg`, so nothing to install.
+- Found the project name Hackatime recorded today was `arcade-game`, not this
+  repo. Added `.wakatime-project` with `Tasky` so new heartbeats carry the right
+  name.
+- Wrote `scripts/hackatime.mjs`. It reads my key from `~/.wakatime.cfg`, calls the
+  summaries endpoint in 30-day chunks, and rewrites the AUTO block in
+  `TRACKER.md`. Added `bun run hours`.
+- Wrote `hackatime.config.json` with the hard numbers (10 fragments per approved
+  hour, 3020 target, 15 h/week).
+- Picked the budget: laptop only, 3020 fragments, 302 hours. No invite.
+- Wrote `AGENTS.md`, so a new chat reads TRACKER and this log before it touches
+  code.
+
+**What broke / what I don't know**
+
+- The repo has no git yet, so there is no commit history. Fix next: `git init`
+  and a first commit before any more code.
+- Old heartbeats sit under other project names (`jarvis`, `arcade-game`). I did
+  not merge them. If they belong to real work, I list them when I submit.
+
+**Next session (start here, no thinking needed)**
+
+1. Make the first commit: the docs, the Hackatime script and `.wakatime-project`.
+   Ask Bo before committing (20 min).
+2. Tasky: add a test setup and 3 real unit tests for the repeat-task reducer in
+   `src/app/store.ts` (40 min).
+3. Tasky: fix any failure the tests find (30 min).
+4. Update TRACKER and this log, write the next 3 tasks (15 min).
+
+---
+
+## Session 002 — 2026-12-14 (same day, tests)
+
+**Project:** Tasky. **Still open:** the budget is confirmed as laptop only.
+
+**What I tried**
+
+A friend sent me a ready-made test file for a reducer with `items`, `text` and
+`ADD_TODO`. My store is not that: it is `src/app/store.ts` with `tasks`,
+`title` and actions like `add`, `toggle`, `update`. So the file would not even
+import. I kept the list of things it checks and wrote them again against my
+real action names in `src/app/store.test.ts`. 17 tests.
+
+**What failed on first run: 5 tests, all real bugs**
+
+- `newTask('  padded  ')` kept the spaces. Titles were never trimmed.
+- The reducer accepted a task with a blank title, so an empty row could appear.
+- `update` could set a title to `'   '` and wipe a name.
+- An action the reducer did not know fell off the end of the switch and returned
+  `undefined` instead of the state. A stored or imported payload could crash the
+  app this way.
+
+**Fix**
+
+`newTask` trims and caps the title at 200 chars. `add` drops a blank task.
+`update` trims a title patch and ignores an empty one. The switch has a
+`default: return state`. Small edits, 4 places in one file.
+
+**Result**
+
+`bun test src` → 17 pass, 0 fail. `bun run typecheck` → clean. Added
+`@types/bun` so tsc reads `bun:test`, and a `test` script.
+
+**Next session (start here)**
+
+1. `bun run build`, then start the dev server and click through the add bar with
+   a padded title, to confirm the trim shows in the UI (20 min).
+2. Add `src/lib/quickAdd.test.ts`: `#tag`, `!high` and the `!!!` shortcut
+   (40 min).
+3. Fix what those tests find (30 min).
+4. Update TRACKER and this log (15 min).
