@@ -100,3 +100,31 @@ beats I could trigger from a script would be fake hours.
 Nothing moved yet: `--today` is still 6m, and `heartbeats_last_sent_at` is
 still 20:58 local. The repo is not inside `D:\files`, so the game folder must
 not be the only window open while I work on Tasky.
+
+## Session 5 — the add bar, typed the way people type
+
+I set the pace to 6 h/day (42 h/week) and the target to 2027-02-02. Jan 5 would
+need 13.7 h/day for 22 days, which is not real work, so I dropped it.
+
+Then I wrote down what the add bar already promised, as tests: `#tag`, `!high`,
+`!!!`, `!!`, `!low`, the last priority winning, a word that only looks like a
+priority, and duplicate tags with different cases. All 12 passed straight away.
+That is a good sign, but it means I found nothing.
+
+So I typed the way I actually type: `Buy milk #errands.` with a full stop. The
+tag stayed in the title as `#errands.` and never became a tag. Same with
+`Call the bank, !high,` — the comma stopped the priority. Two real failures,
+both from punctuation I add without thinking.
+
+The fix is one line in `quickAdd.ts`: strip trailing `.,;:!?` from a word before
+matching it, but leave a word of only bangs alone so `!!!` still means high.
+
+Agent wrote the parser tests and the fix. I typed the two failing cases into
+the app and checked the result myself.
+
+Next:
+
+1. Open the folder in Antigravity, type in `store.ts` for a minute, then read
+   `--today` and `heartbeats_last_sent_at`.
+2. Repeat/tag edge cases in `store.test.ts` if the suite has a gap.
+3. Update the tracker and this log.
