@@ -128,3 +128,33 @@ Next:
    `--today` and `heartbeats_last_sent_at`.
 2. Repeat/tag edge cases in `store.test.ts` if the suite has a gap.
 3. Update the tracker and this log.
+
+## Session 6 — the paperwork a reviewer asks for
+
+The app works. That is not the same as ready to submit, so today was docs.
+
+- I added `LICENSE` (MIT). The review checklist asks for it and the repo had
+  none.
+- I added `docs/DEMO.md`: a 60 second recording script, ten steps, each with
+  the thing you should see on screen. It uses only buttons that exist
+  (`Export JSON`, `Import JSON`, `Reset`) and the command palette actions
+  (`Night background`, `Export JSON`).
+- I added two short sections to the README: *Why I built it* and *License*.
+  The first one says plainly that an AI agent writes most of the code and that
+  I decide what to build and check it in the browser. A reviewer finds that
+  out anyway. It is better that it comes from me.
+
+I tried to take a real screenshot for the README. The preview tool gave me a
+550 px wide picture with the Freebuff badge over the sidebar, so I deleted it
+instead of putting a bad picture in the repo. I will retake it at full width.
+
+Hours today: 0. No heartbeats yet, same as yesterday.
+
+Agent wrote `LICENSE`, `docs/DEMO.md` and the README sections. I have not
+edited them by hand yet.
+
+Next:
+
+1. Retake the screenshot at full width and put it in the README.
+2. Record the demo clip with `docs/DEMO.md`.
+3. Type one minute in `store.ts` and read the tracker numbers.

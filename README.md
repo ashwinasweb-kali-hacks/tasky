@@ -18,6 +18,22 @@ The live style guide is at **`/styleguide`** (also linked from the sidebar
 footer and Settings): tokens, every component with its variants and states,
 and the app's own task rows.
 
+## Why I built it
+
+I wanted a to-do app that does not nag. Most of them bury the one thing you
+need today under streaks and badges. Tasky shows the tasks, groups them by
+day, and gets out of the way.
+
+I am building it as one of my projects for Hack Club PHANTOM. I did not write
+the code with my own fingers. An AI coding agent (Freebuff) writes most of
+the code. I decide what to build, test the app in the browser, run the tests,
+and type my edits in my editor. My DEVLOG lists what I wrote and what the
+agent wrote.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
 ## Run it
 
 ```sh
