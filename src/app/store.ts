@@ -272,11 +272,14 @@ export function reducer(state: State, action: Action): State {
         tasks: state.tasks.map((t) => (t.id === task.id ? { ...t, done: true, completedAt: now } : t)),
       }
     }
-    case 'remove':
+    case 'remove': {
+      if (!state.tasks.some((t) => t.id === action.id)) return state
       return { ...state, tasks: state.tasks.filter((t) => t.id !== action.id) }
+    }
     case 'removeMany': {
       const ids = new Set(action.ids)
-      return { ...state, tasks: state.tasks.filter((t) => !ids.has(t.id)) }
+      const tasks = state.tasks.filter((t) => !ids.has(t.id))
+      return tasks.length === state.tasks.length ? state : { ...state, tasks }
     }
     case 'restore': {
       const have = new Set(state.tasks.map((t) => t.id))
