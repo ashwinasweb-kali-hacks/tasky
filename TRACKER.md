@@ -77,7 +77,7 @@ no demo.
 `bun run hours` — pulls Hackatime and rewrites the AUTO block below.
 
 <!-- AUTO:start — written by scripts/hackatime.mjs, run `bun run hours` -->
-Generated 2026-12-14 16:46 UTC, range 2026-12-01 → 2026-12-14.
+Generated 2026-12-15 14:52 UTC, range 2026-12-01 → 2026-12-15.
 
 | Project | Tracked | Fragments expected |
 | --- | --- | --- |
@@ -85,8 +85,8 @@ Generated 2026-12-14 16:46 UTC, range 2026-12-01 → 2026-12-14.
 | **Total, since 2026-12-01** | **0.10 h** | **1** |
 
 - Hours approved by a reviewer: **0 h**. Banked fragments: **0** of 3020.
-- Left to approve: **302.0 h** (3,020 fragments), in **7.1 weeks**.
-- Needed pace: **42.5 h/week** to reach 2027-02-02.
+- Left to approve: **302.0 h** (3,020 fragments), in **7 weeks**.
+- Needed pace: **43.1 h/week** to reach 2027-02-02.
 - Last 14 days: **0.10 h** tracked → **0.1 h/week**. At that pace the target date arrives with **301.6 h short** (3,016 fragments).
 - Projected finish at the current pace: **not within 5 years at this pace**. Reassess on 2027-01-10.
 <!-- AUTO:end -->
