@@ -162,3 +162,10 @@ describe('reducer', () => {
     expect(reducer(before, { type: 'NOPE' } as never)).toBe(before)
   })
 })
+
+
+test('remove with an unknown id leaves tasks untouched', () => {
+  const before = seed()
+  const next = reducer(before, { type: 'remove', id: 'no-such-id' })
+  expect(next.tasks).toBe(before.tasks)
+})
