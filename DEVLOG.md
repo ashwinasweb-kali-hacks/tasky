@@ -158,3 +158,24 @@ Next:
 1. Retake the screenshot at full width and put it in the README.
 2. Record the demo clip with `docs/DEMO.md`.
 3. Type one minute in `store.ts` and read the tracker numbers.
+
+## Session 7 — the clock moves
+
+My Antigravity account is banned, so I installed VS Code and added the WakaTime
+extension. Same settings file, so it sends to Hackatime with no sign-up.
+
+- I claimed the Cloudflare worker. The link no longer expires.
+- I typed one test by hand in `src/app/store.test.ts`: removing an id that is
+  not in the list must return the same state. The test failed, as expected.
+- Agent fixed `remove` and `removeMany` in `src/app/store.ts`: both now return
+  the old state when nothing matches. Suite is 35 pass, typecheck clean.
+- Tracker move: Hackatime now shows 26.81 h since 1 Dec, with Tasky at 5.28 h.
+  The 17.64 h of old time sits under FreeLLMAPI.
+
+Agent wrote the fix, the devlog and the config. I typed the test.
+
+Next:
+
+1. Make the public repo `tasky` on GitHub and push.
+2. Screenshot at 1440 for the README.
+3. Record the demo clip.

@@ -1,11 +1,31 @@
 {
-  "generated_at": "2026-12-15T14:52:16.321Z",
-  "total_seconds": 371,
-  "recent_14d_seconds": 371,
+  "generated_at": "2026-12-15T15:53:02.898Z",
+  "total_seconds": 96533,
+  "recent_14d_seconds": 93804,
   "projects": [
     {
+      "name": "FreeLLMAPI",
+      "seconds": 63507
+    },
+    {
+      "name": "Tasky",
+      "seconds": 18996
+    },
+    {
+      "name": "mobileassistant",
+      "seconds": 9659
+    },
+    {
+      "name": "maps",
+      "seconds": 3722
+    },
+    {
+      "name": "perform-a-comprehensive-read-only-audit",
+      "seconds": 418
+    },
+    {
       "name": "arcade-game",
-      "seconds": 371
+      "seconds": 231
     }
   ]
 }
