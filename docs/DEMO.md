@@ -9,6 +9,9 @@ editor.
 2. Clear the demo state: Settings (gear, sidebar footer) then **Reset**.
    You should see the three starter tasks.
 3. Close Settings.
+4. Click **Export JSON** in Settings. The browser saves `tasky.json` to your
+   Downloads folder. Leave that folder open in a second window next to the
+   browser, so the Import step does not stop to look for the file.
 
 ## Recording (in this order)
 
@@ -22,7 +25,7 @@ editor.
 | 0:42 | Click the `errands` tag filter. | Only tasks with that tag show. |
 | 0:48 | Press `Ctrl K`, type `night`, press Enter. | Background crossfades to Night. |
 | 0:55 | Press `Ctrl K`, type `export`, press Enter. | A `tasky.json` download appears. |
-| 1:02 | Open `Settings` then `Import`, pick that file. | Tasks are back, no duplicates. |
+| 1:02 | Open `Settings`, click `Import JSON`, pick `tasky.json` from the open Downloads window. | Tasks are back, no duplicates. |
 | 1:10 | Stop. | |
 
 ## After
