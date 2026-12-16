@@ -11,9 +11,10 @@ agent wrote and what I wrote.
 
 ## Hours note
 
-My Hackatime account also has 17.64 h from earlier projects (mostly
-FreeLLMAPI) that are not part of this submission. The Tasky hours on this
-submission are 5.41 h tracked since 2026-12-01.
+Hackatime project durations for this account: FreeLLMAPI 33h 51m, Tasky
+14h 41m, jarvis-444-main 7h 53m, jarvis 7h 39m, neon-vector-blaster 5h 33m,
+mobileassistant 3h 37m, cleanyourtv 2h 42m, Documents 1h 56m, Default Project
+1h 53m, scratch 1h 36m. Tasky is the project on this submission.
 
 ## Links
 
