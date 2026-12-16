@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ashwin AS — projects</title>
+  <meta name="description" content="Projects by Ashwin AS: Tasky, Jarvis and CLIPER X OS. Hours tracked with Hackatime." />
+  <style>
+    :root {
+      --ink: #1c1d21;
+      --ink-2: #3b3d44;
+      --muted: #61656e;
+      --line: #e8e9ec;
+      --paper: #ffffff;
+      --bg: #f4f5f7;
+      --blue: #1f7cf6;
+      --orange: #ff9500;
+      --purple: #b250e8;
+      --radius: 18px;
+      --shadow: 0 1px 2px rgb(16 24 40 / 0.06), 0 10px 30px -12px rgb(16 24 40 / 0.22);
+      --font: 'Nunito Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background:
+        radial-gradient(900px 400px at 15% -5%, #dbeafe 0%, transparent 60%),
+        radial-gradient(900px 400px at 90% 0%, #ffedd5 0%, transparent 55%),
+        var(--bg);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 56px 24px 64px; }
+    header h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 8px; letter-spacing: -0.02em; }
+    header p { margin: 0; color: var(--muted); max-width: 640px; font-size: 1.05rem; }
+    .head-links { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 14px; border-radius: 999px; font-size: 0.9rem; font-weight: 700;
+      text-decoration: none; color: var(--ink-2); background: var(--paper);
+      border: 1px solid var(--line); box-shadow: 0 1px 2px rgb(16 24 40 / 0.05);
+    }
+    .pill:hover { border-color: #cfd3da; }
+    .grid { margin-top: 36px; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    article {
+      background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px;
+    }
+    .top { display: flex; align-items: center; gap: 12px; }
+    .dot {
+      width: 42px; height: 42px; border-radius: 14px; flex: none;
+      display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 1rem;
+      background: linear-gradient(135deg, var(--c1), var(--c2));
+      box-shadow: 0 4px 12px -4px var(--c2);
+    }
+    .blue { --c1: #4aa3ff; --c2: #1f7cf6; }
+    .orange { --c1: #ffb340; --c2: #ff9500; }
+    .purple { --c1: #cf7cf7; --c2: #b250e8; }
+    article h2 { margin: 0; font-size: 1.25rem; letter-spacing: -0.01em; }
+    .stack { font-size: 0.82rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+    article p { margin: 0; color: var(--ink-2); font-size: 0.96rem; }
+    .hours {
+      margin-top: auto; display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.86rem; font-weight: 800; color: var(--ink-2);
+      background: #f3f4f6; border: 1px solid var(--line); border-radius: 999px;
+      padding: 5px 11px; width: fit-content;
+    }
+    .hours b { color: var(--ink); }
+    .links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .links a {
+      font-size: 0.88rem; font-weight: 800; text-decoration: none; color: var(--blue);
+      padding: 6px 12px; border-radius: 10px; border: 1px solid #d7e6ff; background: #f2f8ff;
+    }
+    .links a:hover { background: #e4f0ff; }
+    footer { margin-top: 40px; color: var(--muted); font-size: 0.86rem; border-top: 1px solid var(--line); padding-top: 18px; }
+    footer a { color: var(--ink-2); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Ashwin AS — projects</h1>
+      <p>Student engineer. Here are the projects I am building for Hack Club PHANTOM. Hours below are tracked typing time from Hackatime, not approved hours yet.</p>
+      <div class="head-links">
+        <a class="pill" href="https://ashwin-portfolio-gules.vercel.app">Full portfolio ↗</a>
+        <a class="pill" href="https://github.com/ashwinasweb-kali-hacks">GitHub ↗</a>
+        <a class="pill" href="https://hackatime.hackclub.com">Hackatime ↗</a>
+      </div>
+    </header>
+
+    <main class="grid">
+      <article>
+        <div class="top">
+          <div class="dot blue">T</div>
+          <div>
+            <h2>Tasky</h2>
+            <div class="stack">TypeScript · React · Worker</div>
+          </div>
+        </div>
+        <p>A calm to-do app over an illustrated landscape. Smart lists, subtasks, repeats, tags, drag and drop, a command palette and JSON import/export. Runs in the browser with localStorage.</p>
+        <span class="hours">⏱ <b>7.7 h</b> tracked</span>
+        <div class="links">
+          <a href="https://tasks.inky-healer.workers.dev">Live app ↗</a>
+          <a href="https://github.com/ashwinasweb-kali-hacks/tasky">Code ↗</a>
+        </div>
+      </article>
+
+      <article>
+        <div class="top">
+          <div class="dot purple">J</div>
+          <div>
+            <h2>Jarvis</h2>
+            <div class="stack">Kotlin · Python · Shell</div>
+          </div>
+        </div>
+        <p>JARVIS-OS: a local-first AI assistant plus my own 4K60 smart-glasses build. RK3576 with a 6 TOPS NPU, 42 parts, about Rs 50,000 total.</p>
+        <span class="hours">⏱ <b>14.1 h</b> tracked</span>
+        <div class="links">
+          <a href="https://github.com/ashwinasweb-kali-hacks/Jarvis">Code ↗</a>
+        </div>
+      </article>
+
+      <article>
+        <div class="top">
+          <div class="dot orange">C</div>
+          <div>
+            <h2>CLIPER X OS</h2>
+            <div class="stack">Python</div>
+          </div>
+        </div>
+        <p>A desktop-style operating system shell written in Python. Menu bar, windows and a set of built-in apps that run from one script.</p>
+        <span class="hours">⏱ <b>2.5 h</b> tracked</span>
+        <div class="links">
+          <a href="https://github.com/ashwinasweb-kali-hacks/CLIPER-X-OS">Code ↗</a>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      Tracked time from Hackatime as of 2026-12-16. Tasky: 7.66 h. Jarvis: jarvis 7.02 h + jarvis-444-main 7.03 h. CLIPER X OS: cleanyourtv 2.47 h + cliperx_blueprint 0.03 h.
+      Full portfolio: <a href="https://ashwin-portfolio-gules.vercel.app">ashwin-portfolio-gules.vercel.app</a>
+    </footer>
+  </div>
+</body>
+</html>

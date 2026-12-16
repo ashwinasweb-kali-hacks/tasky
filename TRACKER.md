@@ -23,31 +23,36 @@ Submitted is not banked. Only the "approved" column counts.
 
 | Project | Status | Hours logged | Fragments expected | Submitted? | Approved? |
 | --- | --- | --- | --- | --- | --- |
-| Tasky (to-do app, React + Worker) | building: 17 reducer tests green, build green, not shipped | see AUTO block | — | no | no |
+| Tasky (to-do app, React + Worker) | live at https://tasks.inky-healer.workers.dev, repo pushed, 49 tests green | 7.66 h | 77 | no | no |
+| Jarvis (JARVIS-OS assistant + smart glasses) | repo https://github.com/ashwinasweb-kali-hacks/Jarvis | 14.05 h (jarvis 7.02 + jarvis-444-main 7.03) | 140 | no | no |
+| CLIPER X OS (Python desktop shell) | repo https://github.com/ashwinasweb-kali-hacks/CLIPER-X-OS | 2.50 h (cleanyourtv 2.47 + cliperx_blueprint 0.03) | 25 | no | no |
+| FreeLLMAPI | repo exists, not yet submitted | 32.56 h | 326 | no | no |
+| Portfolio page (`portfolio/index.html`) | static page listing Tasky, Jarvis, CLIPER X OS | see Hackatime project `portfolio` | — | no | no |
 
 Planned portfolio: 6–10 projects of 15–60 hours each, mixed stacks. Add rows
 as projects start.
 
-### Tracked history before week 1 (Hackatime, 2026-01-01 → 2026-12-14)
+### Tracked history before week 1 (Hackatime, all time before 2026-12-01)
 
-**17.64 h total, on 33 active days. None of it is approved.**
+**Corrected 2026-12-16 from the Hackatime summaries API: 47.47 h before Dec 1,
+74.69 h all time (Sep 1.78, Oct 9.56, Nov 36.14, Dec 27.22). None is approved.**
 
-| Project name in Hackatime | Hours | Real project? |
+The earlier 17.64 h figure was wrong; it covered only part of the year.
+
+| Project name in Hackatime | Hours (pre-Dec) | Real project? |
 | --- | --- | --- |
+| FreeLLMAPI | 14.65 | yes, repo exists |
+| jarvis-444-main | 7.03 | maybe |
 | jarvis | 7.02 | maybe |
 | neon-vector-blaster | 5.27 | maybe |
-| scratch | 1.39 | no repo |
-| ARUMUGAM | 1.28 | ? |
-| index.html | 0.98 | junk name |
-| Temp, bin, tools, Omni, omni | 0.76 | junk name |
-| GTA6.Xbox…, windows-12 | 0.51 | not ours |
-| arcade-game | 0.10 | game, needs a repo |
-| 11 more names | 0.33 | junk or unknown |
+| cleanyourtv | 2.47 | maybe |
+| Tasky | 2.25 | yes |
+| Default Project, Documents, scratch, ARUMUGAM, index.html, Temp, GTA6, Omni, tools, etc. | 8.78 | junk or unknown names |
 
-Only `jarvis` and `neon-vector-blaster` look like projects that could ship. The
-rest are single-file names, temp folders and a game copy. Do not put those hours
-on a submission: a reviewer opens each project and finds no repo, no README and
-no demo.
+Only FreeLLMAPI, Tasky, jarvis, jarvis-444-main, neon-vector-blaster and
+cleanyourtv look like projects that could ship. The rest are single-file names,
+temp folders and a game copy. Do not put those hours on a submission: a reviewer
+opens each project and finds no repo, no README and no demo.
 
 ### Known misattribution
 
