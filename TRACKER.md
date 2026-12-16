@@ -77,21 +77,21 @@ no demo.
 `bun run hours` — pulls Hackatime and rewrites the AUTO block below.
 
 <!-- AUTO:start — written by scripts/hackatime.mjs, run `bun run hours` -->
-Generated 2026-12-15 15:53 UTC, range 2026-12-01 → 2026-12-15.
+Generated 2026-12-16 14:41 UTC, range 2026-12-01 → 2026-12-16.
 
 | Project | Tracked | Fragments expected |
 | --- | --- | --- |
-| FreeLLMAPI | 17.64 h | 176 |
-| Tasky | 5.28 h | 52 |
+| FreeLLMAPI | 17.91 h | 179 |
+| Tasky | 5.41 h | 54 |
 | mobileassistant | 2.68 h | 26 |
 | maps | 1.03 h | 10 |
 | perform-a-comprehensive-read-only-audit | 0.12 h | 1 |
 | arcade-game | 0.06 h | 0 |
-| **Total, since 2026-12-01** | **26.81 h** | **268** |
+| **Total, since 2026-12-01** | **27.22 h** | **272** |
 
 - Hours approved by a reviewer: **0 h**. Banked fragments: **0** of 3020.
-- Left to approve: **302.0 h** (3,020 fragments), in **7.9 weeks**.
-- Needed pace: **38.2 h/week** to reach 2027-02-08.
-- Last 14 days: **26.06 h** tracked → **13.0 h/week**. At that pace the target date arrives with **199.1 h short** (1,991 fragments).
-- Projected finish at the current pace: **2027-05-27**. Reassess on 2027-01-10.
+- Left to approve: **302.0 h** (3,020 fragments), in **7.7 weeks**.
+- Needed pace: **39.2 h/week** to reach 2027-02-08.
+- Last 14 days: **21.78 h** tracked → **10.9 h/week**. At that pace the target date arrives with **218.1 h short** (2,181 fragments).
+- Projected finish at the current pace: **2027-06-29**. Reassess on 2027-01-10.
 <!-- AUTO:end -->

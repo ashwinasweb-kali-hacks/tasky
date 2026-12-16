@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-15T15:53:02.898Z",
-  "total_seconds": 96533,
-  "recent_14d_seconds": 93804,
+  "generated_at": "2026-12-16T14:41:04.940Z",
+  "total_seconds": 97975,
+  "recent_14d_seconds": 78418,
   "projects": [
     {
       "name": "FreeLLMAPI",
-      "seconds": 63507
+      "seconds": 64469
     },
     {
       "name": "Tasky",
-      "seconds": 18996
+      "seconds": 19476
     },
     {
       "name": "mobileassistant",
