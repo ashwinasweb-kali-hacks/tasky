@@ -1,6 +1,10 @@
 # Run from the folder that holds client_secret.json (keep that file out of git).
 # pip install google-auth-oauthlib
 # The scopes cover upload (pipeline) and daily analytics (monitor).
+# In Google Cloud, enable BOTH APIs for this project:
+#   YouTube Data API v3  (upload)
+#   YouTube Analytics API (monitor)
+# Without the Analytics API the monitor fails with 403 even if the token is good.
 from google_auth_oauthlib.flow import InstalledAppFlow
 
 SCOPES = [
