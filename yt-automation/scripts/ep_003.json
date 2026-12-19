@@ -1,0 +1,126 @@
+{
+  "idea": "In a Roblox obby, one door only opens if you stop moving. A player waits under it.",
+  "style": "roblox",
+  "title": "The Roblox Obby Where You Must Never Stop Moving",
+  "description": "You join an empty Roblox obby. One rule: never stop moving.\n\n#shorts #story #inthisworld",
+  "hashtags": [
+    "#shorts",
+    "#story",
+    "#inthisworld"
+  ],
+  "thumbnailText": "NEVER STOP",
+  "scenes": [
+    {
+      "text": "You join a Roblox obby. Nobody is in the server.",
+      "color": [
+        "0x1e1b4b",
+        "0x22c55e"
+      ]
+    },
+    {
+      "text": "The last door says: do not stop moving.",
+      "color": [
+        "0x0c4a6e",
+        "0xf59e0b"
+      ]
+    },
+    {
+      "text": "So you run. For ten minutes. Nothing changes.",
+      "color": [
+        "0x3b0764",
+        "0xf43f5e"
+      ]
+    },
+    {
+      "text": "Then you stop. Just for a second.",
+      "color": [
+        "0x052e16",
+        "0x38bdf8"
+      ]
+    },
+    {
+      "text": "The door opens. Something is standing behind it.",
+      "color": [
+        "0x1e293b",
+        "0xa855f7"
+      ]
+    },
+    {
+      "text": "It looks like a player. Same avatar. Same hat.",
+      "color": [
+        "0x1e1b4b",
+        "0x22c55e"
+      ]
+    },
+    {
+      "text": "But it does not walk. It slides.",
+      "color": [
+        "0x0c4a6e",
+        "0xf59e0b"
+      ]
+    },
+    {
+      "text": "You click the next room. The door locks.",
+      "color": [
+        "0x3b0764",
+        "0xf43f5e"
+      ]
+    },
+    {
+      "text": "The chat box fills with your name. Over and over.",
+      "color": [
+        "0x052e16",
+        "0x38bdf8"
+      ]
+    },
+    {
+      "text": "You leave the game. The server was never closed.",
+      "color": [
+        "0x1e293b",
+        "0xa855f7"
+      ]
+    },
+    {
+      "text": "You open it again. Your avatar is still standing there.",
+      "color": [
+        "0x1e1b4b",
+        "0x22c55e"
+      ]
+    },
+    {
+      "text": "Facing the door. Waiting for the next player.",
+      "color": [
+        "0x0c4a6e",
+        "0xf59e0b"
+      ]
+    },
+    {
+      "text": "You turn off the computer.",
+      "color": [
+        "0x3b0764",
+        "0xf43f5e"
+      ]
+    },
+    {
+      "text": "But the game is still running.",
+      "color": [
+        "0x052e16",
+        "0x38bdf8"
+      ]
+    },
+    {
+      "text": "Your friend joins the same obby tomorrow.",
+      "color": [
+        "0x1e293b",
+        "0xa855f7"
+      ]
+    },
+    {
+      "text": "He reads the sign on the door. Do not stop moving.",
+      "color": [
+        "0x1e1b4b",
+        "0x22c55e"
+      ]
+    }
+  ]
+}

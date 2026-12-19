@@ -1,0 +1,56 @@
+name: yt-monitor
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * *"
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check subscribers and watch hours
+        id: check
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          set -o pipefail
+          node yt-automation/pipeline/monitor.mjs | tee monitor.out
+          status=$(grep '^STATUS=' monitor.out | tail -1 | cut -d= -f2)
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+
+      - name: Open an issue when a tier is reached
+        if: startsWith(steps.check.outputs.status, 'READY')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATUS: ${{ steps.check.outputs.status }}
+        run: |
+          existing=$(gh issue list --state open --search "Monetization ready in:title" --json number --jq length)
+          if [ "$existing" = "0" ]; then
+            gh issue create \
+              --title "Monetization ready: $STATUS" \
+              --body "The daily check reached $STATUS. Open YouTube Studio > Earn > Apply now. See yt-automation/uploads/monetization.md."
+          fi
+
+      - name: Commit the daily report
+        run: |
+          git config user.name "yt-bot"
+          git config user.email "yt-bot@users.noreply.github.com"
+          git add yt-automation/uploads/monetization.md yt-automation/uploads/monetization.log
+          if ! git diff --cached --quiet; then
+            git commit -m "Monetization check $(date -u +%F)"
+            git push
+          fi

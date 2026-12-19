@@ -1,0 +1,52 @@
+name: build-apk
+
+on:
+  workflow_dispatch:
+    inputs:
+      worker_url:
+        description: "Worker URL to bake into the app (https://...workers.dev)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install Android build-tools and platform
+        run: |
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Build APK
+        env:
+          WORKER_URL: ${{ inputs.worker_url }}
+          VERSION_CODE: ${{ github.run_number }}
+          VERSION_NAME: 1.0.${{ github.run_number }}
+        run: bash yt-automation/android/build-apk.sh
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: yt-short-button-apk
+          path: yt-automation/android/dist/yt-short-button.apk
+
+      - name: Release APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION_NAME: 1.0.${{ github.run_number }}
+        run: |
+          gh release create "apk-v${VERSION_NAME}" yt-automation/android/dist/yt-short-button.apk \
+            --title "YT Short Button ${VERSION_NAME}" \
+            --notes "Android app for the phone button. Install, type the trigger key, pick privacy, tap Make Short."

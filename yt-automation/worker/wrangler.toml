@@ -1,0 +1,11 @@
+name = "yt-short-button"
+main = "index.mjs"
+compatibility_date = "2026-12-01"
+
+# Secrets (set with `wrangler secret put NAME`, never commit values):
+#   TRIGGER_KEY     the key you type on the phone page
+#   GITHUB_TOKEN    fine-grained token with "Actions: read and write" on the repo
+# Vars (set in the Cloudflare dashboard or in [vars]):
+#   GITHUB_REPO     owner/name of the repo (e.g. you/yt-automation)
+#   GITHUB_REF      branch to run from (default: main)
+#   WORKFLOW_FILE   default: yt-short.yml

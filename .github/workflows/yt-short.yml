@@ -1,0 +1,90 @@
+name: yt-short
+
+on:
+  schedule:
+    # 3 videos a day: 03:30, 09:00 and 15:30 UTC = 09:00, 14:30 and 21:00 IST.
+    # Style rotates: town, zack, roblox. Privacy uses repo variable
+    # UPLOAD_PRIVACY (default private; set public to publish).
+    - cron: "30 3 * * *"
+    - cron: "0 9 * * *"
+    - cron: "30 15 * * *"
+  workflow_dispatch:
+    inputs:
+      style:
+        description: "Style (empty = rotate town / zack / roblox)"
+        type: choice
+        options: ["", town, zack, roblox]
+        default: ""
+      idea:
+        description: "One-line idea (empty = let the LLM pick)"
+        required: false
+        default: ""
+      privacy:
+        description: "YouTube privacy"
+        type: choice
+        options: [private, unlisted, public]
+        default: private
+      dry_run:
+        description: "Dry run (no LLM, silent voice, no upload)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  short:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core python3-pip
+
+      - name: Install Piper TTS (best effort)
+        continue-on-error: true
+        run: |
+          pip install --break-system-packages piper-tts || pip install piper-tts
+          mkdir -p yt-automation/audio
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/amy/medium
+          curl -fsSL -o yt-automation/audio/en_US-amy-medium.onnx "$base/en_US-amy-medium.onnx"
+          curl -fsSL -o yt-automation/audio/en_US-amy-medium.onnx.json "$base/en_US-amy-medium.onnx.json"
+
+      - name: Run pipeline
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          IDEA: ${{ inputs.idea }}
+          STYLE: ${{ inputs.style }}
+          PRIVACY: ${{ inputs.privacy || vars.UPLOAD_PRIVACY || 'private' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: node yt-automation/pipeline/run.mjs
+
+      - name: Keep the video as an artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-${{ github.run_number }}
+          path: yt-automation/output/*.mp4
+          if-no-files-found: warn
+
+      - name: Commit episode notes
+        run: |
+          git config user.name "yt-bot"
+          git config user.email "yt-bot@users.noreply.github.com"
+          git add yt-automation/ideas yt-automation/scripts yt-automation/uploads
+          if ! git diff --cached --quiet; then
+            git commit -m "Add episode notes from run ${{ github.run_number }}"
+            git push
+          fi

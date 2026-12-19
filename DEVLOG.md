@@ -179,3 +179,62 @@ Next:
 1. Make the public repo `tasky` on GitHub and push.
 2. Screenshot at 1440 for the README.
 3. Record the demo clip.
+
+## Session 8 — OpenCode model catalog
+
+I added the model routes I asked for as an OpenCode project config:
+DeepSeek V3.2, Qwen3-Coder 480B, Kimi K2, Gemini Flash, Nemotron Nano,
+GPT-OSS 120B and GPT-OSS 20B. OpenRouter, NVIDIA, Google AI Studio and Groq
+each have friendly aliases in `opencode.json`.
+
+The JSON parses cleanly. I could not refresh the Hackatime block because Bun
+is missing and the sandbox cannot read `~/.wakatime.cfg` for the API key.
+
+Agent wrote this config and this devlog entry. I have not hand-edited it.
+
+Next:
+
+1. Connect the available providers in OpenCode with `/connect`.
+2. Run `/models` and confirm the new catalog entries resolve.
+3. Make the public repo `tasky` on GitHub and push.
+
+## Session 9 — YouTube Shorts automation
+
+I wanted a free YouTube Shorts pipeline that I can start from a button on my
+phone. The project lives in `yt-automation/` with its own `.wakatime-project`
+so its time stays apart from Tasky.
+
+What is built:
+
+- Six playbook skills in `yt-automation/skills/` (idea, script, voice, scene,
+  finish, meta).
+- A pipeline in `yt-automation/pipeline/`: pick idea, script, Piper voice,
+  FFmpeg render (1080x1920, captions, synthesized boom and whoosh sounds),
+  YouTube upload. Three styles rotate: `town`, `zack`, `roblox`.
+- A Cloudflare Worker in `yt-automation/worker/` that serves the phone button
+  page and starts the GitHub workflow.
+- GitHub workflows: `yt-short.yml` (3 runs a day at 03:30, 09:00 and 15:30 UTC
+  = 09:00, 14:30 and 21:00 IST, or the phone button), `yt-monitor.yml` (daily
+  subscriber and watch-hour check), `build-apk.yml` (APK release).
+- Android WebView app in `yt-automation/android/`. I built and signed an APK
+  locally (`dist/yt-short-button.apk`), but it points at a placeholder Worker
+  URL and is not installed on my phone yet.
+
+Checks run: `bun test` in `yt-automation` is 13 pass, 0 fail. Dry runs made
+`ep_001` (town, 28 s), `ep_002` (zack, 54 s) and `ep_003` (roblox, 43 s).
+
+Not tested yet: real LLM call, real Piper voice, YouTube upload, GitHub
+Actions runs, the Worker on Cloudflare, the app on a phone.
+
+Agent wrote all of the code, workflows, APK and this entry. I have not
+hand-edited any of it yet. The architecture is almost all AI-written, so I am
+flagging that here.
+
+Next:
+
+1. Finish `wrangler login`, deploy the Worker, set secrets `TRIGGER_KEY` and
+   `GITHUB_TOKEN`, and copy the real Worker URL.
+2. Rebuild the APK with the real URL and install it on the phone.
+3. Add GitHub secrets `LLM_API_KEY`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET`,
+   `YT_REFRESH_TOKEN`; keep `UPLOAD_PRIVACY=private`; run `yt-short.yml` once
+   by hand and fix what fails.
