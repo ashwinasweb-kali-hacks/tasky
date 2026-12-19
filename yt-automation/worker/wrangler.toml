@@ -2,6 +2,11 @@ name = "yt-short-button"
 main = "index.mjs"
 compatibility_date = "2026-12-01"
 
+[vars]
+GITHUB_REPO = "ashwinasweb-kali-hacks/tasky"
+GITHUB_REF = "main"
+WORKFLOW_FILE = "yt-short.yml"
+
 # Secrets (set with `wrangler secret put NAME`, never commit values):
 #   TRIGGER_KEY     the key you type on the phone page
 #   GITHUB_TOKEN    fine-grained token with "Actions: read and write" on the repo

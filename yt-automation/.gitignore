@@ -1,0 +1,7 @@
+# Piper voice model (downloaded by CI)
+audio/*.onnx
+audio/*.onnx.json
+# Local secrets, never commit
+client_secret*.json
+token*.json
+.dev.vars
