@@ -59,6 +59,35 @@ jobs:
           curl -fsSL -o yt-automation/audio/en_US-amy-medium.onnx "$base/en_US-amy-medium.onnx"
           curl -fsSL -o yt-automation/audio/en_US-amy-medium.onnx.json "$base/en_US-amy-medium.onnx.json"
 
+      - name: Check secrets
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          VAR_LLM_API_KEY: ${{ vars.LLM_API_KEY }}
+          VAR_YT_CLIENT_ID: ${{ vars.YT_CLIENT_ID }}
+          VAR_YT_CLIENT_SECRET: ${{ vars.YT_CLIENT_SECRET }}
+          VAR_YT_REFRESH_TOKEN: ${{ vars.YT_REFRESH_TOKEN }}
+        run: |
+          missing=0
+          for name in LLM_API_KEY YT_CLIENT_ID YT_CLIENT_SECRET YT_REFRESH_TOKEN; do
+            if [ -n "${!name}" ]; then
+              echo "$name is set."
+            else
+              echo "$name is MISSING."
+              v="VAR_$name"
+              if [ -n "${!v}" ]; then
+                echo "  Found as a variable instead of a secret. Move it to the Secrets tab."
+              fi
+              missing=1
+            fi
+          done
+          if [ "$missing" = "1" ]; then
+            echo "Add the missing names under Settings > Secrets and variables > Actions > Secrets."
+            exit 1
+          fi
+
       - name: Run pipeline
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
