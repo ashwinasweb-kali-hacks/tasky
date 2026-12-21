@@ -5,6 +5,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { args, episode, epNumber, isDryRun, paths, readJson } from './common.mjs';
+import { youtubeAccessToken } from './youtube-auth.mjs';
 
 const a = args();
 const dry = isDryRun(a);
@@ -46,23 +47,7 @@ if (dry) {
   process.exit(0);
 }
 
-const { YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN } = process.env;
-if (!YT_CLIENT_ID || !YT_CLIENT_SECRET || !YT_REFRESH_TOKEN) {
-  throw new Error('Set YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN.');
-}
-
-const tokRes = await fetch('https://oauth2.googleapis.com/token', {
-  method: 'POST',
-  headers: { 'content-type': 'application/x-www-form-urlencoded' },
-  body: new URLSearchParams({
-    client_id: YT_CLIENT_ID,
-    client_secret: YT_CLIENT_SECRET,
-    refresh_token: YT_REFRESH_TOKEN,
-    grant_type: 'refresh_token',
-  }),
-});
-if (!tokRes.ok) throw new Error(`token ${tokRes.status}: ${(await tokRes.text()).slice(0, 300)}`);
-const { access_token } = await tokRes.json();
+const accessToken = process.env.YT_ACCESS_TOKEN || await youtubeAccessToken();
 
 const bytes = readFileSync(video);
 const start = await fetch(
@@ -70,7 +55,7 @@ const start = await fetch(
   {
     method: 'POST',
     headers: {
-      authorization: `Bearer ${access_token}`,
+      authorization: `Bearer ${accessToken}`,
       'content-type': 'application/json; charset=UTF-8',
       'x-upload-content-type': 'video/mp4',
       'x-upload-content-length': String(bytes.length),

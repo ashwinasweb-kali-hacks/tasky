@@ -238,3 +238,36 @@ Next:
 3. Add GitHub secrets `LLM_API_KEY`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET`,
    `YT_REFRESH_TOKEN`; keep `UPLOAD_PRIVACY=private`; run `yt-short.yml` once
    by hand and fix what fails.
+
+## Session 10 — the model works; OAuth does not
+
+I checked the actual failed `yt-short` runs instead of changing models by
+guessing. The workflow got an idea from the LLM, wrote the script, made Piper
+voice and rendered the video. The failure was at the Google token endpoint:
+`invalid_client` in one run and `unauthorized_client` in another. This is a
+YouTube OAuth credential/configuration problem, not an AI model failure.
+
+I changed the pipeline to check YouTube OAuth before generating an episode, so
+bad credentials stop before spending time on the LLM and render. The access
+token from that check is passed only to the upload step. The check gives
+specific next steps for invalid clients and revoked refresh tokens without
+printing credentials. I also found that the workflow had a Dry run option but
+never passed it to the pipeline; it now sets `DRY_RUN=1` when selected.
+
+Checks: 17 Shorts pipeline/Worker tests pass, 35 Tasky tests pass, and the app
+build and typecheck pass. Hackatime did not refresh because this environment
+has no `~/.wakatime.cfg` or `HACKATIME_API_KEY`; I left the AUTO hours block
+untouched.
+
+Agent wrote the workflow and pipeline changes, tests, README update and this
+entry. I hand-wrote no code in this session. The Shorts pipeline architecture
+is still predominantly AI-written, as noted in session 9.
+
+Next:
+
+1. Replace the GitHub OAuth client ID and secret with a matching Google Cloud
+   OAuth client, then create a fresh YouTube refresh token for it (30–45 min).
+2. Run the workflow's dry run, then a private upload; check the video in
+   YouTube Studio (20–45 min).
+3. Deploy the Worker, set its trigger/GitHub secrets and rebuild the APK with
+   the real Worker URL (30–45 min).

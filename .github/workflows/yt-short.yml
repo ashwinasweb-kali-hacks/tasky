@@ -102,6 +102,7 @@ jobs:
           LLM_MODEL: ${{ vars.LLM_MODEL }}
           IDEA: ${{ inputs.idea }}
           STYLE: ${{ inputs.style }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
           PRIVACY: ${{ inputs.privacy || vars.UPLOAD_PRIVACY || 'private' }}
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}

@@ -28,7 +28,7 @@ Submitted is not banked. Only the "approved" column counts.
 | CLIPER X OS (Python desktop shell) | repo https://github.com/ashwinasweb-kali-hacks/CLIPER-X-OS | 2.50 h (cleanyourtv 2.47 + cliperx_blueprint 0.03) | 25 | no | no |
 | FreeLLMAPI | repo exists, not yet submitted | 32.56 h | 326 | no | no |
 | Portfolio page (`portfolio/index.html`) | static page listing Tasky, Jarvis, CLIPER X OS | see Hackatime project `portfolio` | — | no | no |
-| YouTube Shorts automation (`yt-automation/`) | pipeline, phone-button Worker and APK built; dry runs pass; Worker not deployed yet | see Hackatime project `yt-automation` | — | no | no |
+| YouTube Shorts automation (`yt-automation/`) | GitHub Actions confirmed LLM, voice and render work; upload currently fails at Google OAuth (`invalid_client` / `unauthorized_client`). Local changes add OAuth preflight and wire the workflow dry run; Worker not deployed yet. | see Hackatime project `yt-automation` | — | no | no |
 
 Planned portfolio: 6–10 projects of 15–60 hours each, mixed stacks. Add rows
 as projects start.

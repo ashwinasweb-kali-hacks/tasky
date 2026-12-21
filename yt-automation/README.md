@@ -49,6 +49,13 @@ Phone page -> Cloudflare Worker (`worker/`) -> GitHub Actions
 4. Open the Worker URL on the phone, type the trigger key, pick **Private**,
    tap **Make Short**. Add the page to the home screen for a one-tap icon.
 
+The pipeline checks the YouTube refresh token before calling the LLM or
+rendering. If Google reports `invalid_client`, replace the client ID and secret
+with a matching OAuth client from the same Cloud project; if it reports
+`invalid_grant`, create a fresh refresh token for that client.
+The manual `yt-short` workflow's **Dry run** input skips the LLM and YouTube
+upload.
+
 Local test, no keys:
 
 ```sh
