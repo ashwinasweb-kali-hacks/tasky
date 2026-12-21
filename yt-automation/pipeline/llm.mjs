@@ -2,13 +2,16 @@
 // OpenRouter free models, Groq, Google AI Studio (OpenAI-compatible endpoint).
 // Env: LLM_API_KEY, LLM_BASE_URL, LLM_MODEL.
 
-// Free OpenRouter model slugs change often. Try these in order when LLM_MODEL is not set.
+// Free OpenRouter model slugs change often and get rate-limited. Try these in order when LLM_MODEL is not set.
 export const DEFAULT_MODELS = [
+  'openrouter/free',
   'google/gemma-4-31b-it:free',
   'z-ai/glm-5.3:free',
   'nvidia/nemotron-3-super-vl:free',
-  'openrouter/free',
 ];
+
+// Status codes where another model or a short wait can help.
+const RETRY_STATUS = new Set([404, 429, 500, 502, 503, 504]);
 
 export function llmConfigured() {
   return Boolean(process.env.LLM_API_KEY);
@@ -20,29 +23,35 @@ export async function askJson(system, user) {
   const base = (process.env.LLM_BASE_URL || 'https://openrouter.ai/api/v1').replace(/\/$/, '');
   const models = process.env.LLM_MODEL ? [process.env.LLM_MODEL] : DEFAULT_MODELS;
   let lastErr;
-  for (const model of models) {
-    const res = await fetch(`${base}/chat/completions`, {
-      method: 'POST',
-      headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
-      body: JSON.stringify({
-        model,
-        temperature: 0.9,
-        messages: [
-          { role: 'system', content: system },
-          { role: 'user', content: user },
-        ],
-      }),
-    });
-    if (res.status === 404 && model !== models[models.length - 1]) {
-      lastErr = new Error(`LLM 404: ${(await res.text()).slice(0, 300)}`);
-      continue;
+  for (let pass = 0; pass < 2; pass++) {
+    for (const model of models) {
+      const res = await fetch(`${base}/chat/completions`, {
+        method: 'POST',
+        headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+        body: JSON.stringify({
+          model,
+          temperature: 0.9,
+          messages: [
+            { role: 'system', content: system },
+            { role: 'user', content: user },
+          ],
+        }),
+      });
+      if (!res.ok) {
+        const msg = `LLM ${res.status}: ${(await res.text()).slice(0, 300)}`;
+        if (RETRY_STATUS.has(res.status)) {
+          lastErr = new Error(msg);
+          continue;
+        }
+        throw new Error(msg);
+      }
+      const data = await res.json();
+      const text = data.choices?.[0]?.message?.content ?? '';
+      const m = /\{[\s\S]*\}/.exec(text);
+      if (!m) throw new Error('LLM did not return JSON: ' + text.slice(0, 200));
+      return JSON.parse(m[0]);
     }
-    if (!res.ok) throw new Error(`LLM ${res.status}: ${(await res.text()).slice(0, 300)}`);
-    const data = await res.json();
-    const text = data.choices?.[0]?.message?.content ?? '';
-    const m = /\{[\s\S]*\}/.exec(text);
-    if (!m) throw new Error('LLM did not return JSON: ' + text.slice(0, 200));
-    return JSON.parse(m[0]);
+    if (pass === 0) await new Promise((r) => setTimeout(r, 5000));
   }
   throw lastErr;
 }
