@@ -87,6 +87,13 @@ jobs:
             echo "Add the missing names under Settings > Secrets and variables > Actions > Secrets."
             exit 1
           fi
+          # Safe format checks. No secret values are printed.
+          echo "YT_CLIENT_ID: length ${#YT_CLIENT_ID}, project ${YT_CLIENT_ID%%-*}, ends .apps.googleusercontent.com: $(case "$YT_CLIENT_ID" in *.apps.googleusercontent.com) echo yes;; *) echo no;; esac)"
+          echo "YT_CLIENT_ID has whitespace: $(case "$YT_CLIENT_ID" in *[[:space:]]*) echo yes;; *) echo no;; esac)"
+          echo "YT_CLIENT_SECRET: length ${#YT_CLIENT_SECRET}, starts GOCSPX-: $(case "$YT_CLIENT_SECRET" in GOCSPX-*) echo yes;; *) echo no;; esac)"
+          echo "YT_CLIENT_SECRET has whitespace: $(case "$YT_CLIENT_SECRET" in *[[:space:]]*) echo yes;; *) echo no;; esac)"
+          echo "YT_REFRESH_TOKEN: length ${#YT_REFRESH_TOKEN}, starts 1//: $(case "$YT_REFRESH_TOKEN" in 1//*) echo yes;; *) echo no;; esac)"
+          echo "YT_REFRESH_TOKEN has whitespace: $(case "$YT_REFRESH_TOKEN" in *[[:space:]]*) echo yes;; *) echo no;; esac)"
 
       - name: Run pipeline
         env:
