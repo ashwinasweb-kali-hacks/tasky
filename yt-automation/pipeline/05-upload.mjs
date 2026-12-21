@@ -46,7 +46,10 @@ if (dry) {
   process.exit(0);
 }
 
-const { YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN } = process.env;
+// Trim whitespace: pasted secrets can have a trailing newline or space.
+const YT_CLIENT_ID = (process.env.YT_CLIENT_ID || '').trim();
+const YT_CLIENT_SECRET = (process.env.YT_CLIENT_SECRET || '').trim();
+const YT_REFRESH_TOKEN = (process.env.YT_REFRESH_TOKEN || '').trim();
 if (!YT_CLIENT_ID || !YT_CLIENT_SECRET || !YT_REFRESH_TOKEN) {
   throw new Error('Set YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN.');
 }

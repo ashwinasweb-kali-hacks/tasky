@@ -12,6 +12,9 @@ export const DEFAULT_MODELS = [
 
 // Status codes where another model or a short wait can help.
 const RETRY_STATUS = new Set([404, 429, 500, 502, 503, 504]);
+// A slow free model must not hang the job. Limits per askJson call.
+const REQUEST_TIMEOUT_MS = 180000;
+const TOTAL_TIMEOUT_MS = 300000;
 
 export function llmConfigured() {
   return Boolean(process.env.LLM_API_KEY);
@@ -22,21 +25,31 @@ export async function askJson(system, user) {
   if (!key) throw new Error('LLM_API_KEY is not set');
   const base = (process.env.LLM_BASE_URL || 'https://openrouter.ai/api/v1').replace(/\/$/, '');
   const models = process.env.LLM_MODEL ? [process.env.LLM_MODEL] : DEFAULT_MODELS;
+  const started = Date.now();
   let lastErr;
   for (let pass = 0; pass < 2; pass++) {
     for (const model of models) {
-      const res = await fetch(`${base}/chat/completions`, {
-        method: 'POST',
-        headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
-        body: JSON.stringify({
-          model,
-          temperature: 0.9,
-          messages: [
-            { role: 'system', content: system },
-            { role: 'user', content: user },
-          ],
-        }),
-      });
+      const left = TOTAL_TIMEOUT_MS - (Date.now() - started);
+      if (left < 5000 && lastErr) throw lastErr;
+      let res;
+      try {
+        res = await fetch(`${base}/chat/completions`, {
+          method: 'POST',
+          headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+          signal: AbortSignal.timeout(Math.min(REQUEST_TIMEOUT_MS, Math.max(left, 5000))),
+          body: JSON.stringify({
+            model,
+            temperature: 0.9,
+            messages: [
+              { role: 'system', content: system },
+              { role: 'user', content: user },
+            ],
+          }),
+        });
+      } catch (e) {
+        lastErr = new Error(`LLM request failed for ${model}: ${e.message}`);
+        continue;
+      }
       if (!res.ok) {
         const msg = `LLM ${res.status}: ${(await res.text()).slice(0, 300)}`;
         if (RETRY_STATUS.has(res.status)) {
