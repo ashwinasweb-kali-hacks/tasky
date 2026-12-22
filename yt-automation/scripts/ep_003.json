@@ -1,125 +1,118 @@
 {
-  "idea": "In Tokyo, vending machines sell fresh eggs at 3 AM; a midnight buyer cracks one open to find the yolk already hard-boiled, and the carton is completely empty.",
-  "style": "zack",
-  "title": "Tokyo's Midnight Egg Vending Machine",
-  "description": "A Tokyo vending machine sells eggs at night.\nOne buyer found an impossible egg and an empty carton.",
+  "idea": "A wanderer finds a hidden diary that auto-generates its own side quests and drags him into looping adventures he never planned.",
+  "style": "roblox",
+  "title": "A wanderer finds a diary that writes its own quests",
+  "description": "A wanderer discovers a diary that writes itself. The adventure pulls him into unplanned loops.",
   "hashtags": [
     "#shorts",
-    "#darkfacts",
-    "#tokyo"
+    "#roblox",
+    "#quest"
   ],
-  "thumbnailText": "Midnight Egg Mystery",
+  "thumbnailText": "diary adventure loop",
   "scenes": [
     {
-      "text": "This is what happens when you buy midnight eggs in Tokyo.",
+      "text": "You find a diary that writes its own quests here.",
       "color": [
-        "0x000000",
-        "0x7f1d1d"
+        "0x1e1b4b",
+        "0x22c55e"
       ]
     },
     {
-      "text": "Tokyo vending machines sell fresh eggs around the clock.",
+      "text": "Pages glow faintly as you spawn in server dusk tonight.",
       "color": [
-        "0x0a0a0a",
-        "0x1e3a8a"
+        "0x0c4a6e",
+        "0xf59e0b"
       ]
     },
     {
-      "text": "Some machines sit outside with no refrigeration at all.",
+      "text": "A quest marker pulses without you asking for it now.",
       "color": [
-        "0x050505",
-        "0x3f3f46"
+        "0x3b0764",
+        "0xf43f5e"
       ]
     },
     {
-      "text": "Eggs heat up quickly in the warm night air, uncooled.",
+      "text": "The diary text shifts each time you read a line.",
       "color": [
-        "0x0b0b0b",
-        "0x78350f"
+        "0x052e16",
+        "0x38bdf8"
       ]
     },
     {
-      "text": "Warm shells let bacteria grow fast inside the egg.",
+      "text": "You accept a mission you never chose or wanted today.",
       "color": [
-        "0x000000",
-        "0x4c1d95"
+        "0x1e293b",
+        "0xa855f7"
       ]
     },
     {
-      "text": "A lone buyer approached one machine just after 3 AM.",
+      "text": "New objectives spawn around every building constantly in your inventory.",
       "color": [
-        "0x000000",
-        "0x7f1d1d"
+        "0x1e1b4b",
+        "0x22c55e"
       ]
     },
     {
-      "text": "They bought a single egg and walked away quickly.",
+      "text": "A strange rule locks finishes or resets the loop now.",
       "color": [
-        "0x0a0a0a",
-        "0x1e3a8a"
+        "0x0c4a6e",
+        "0xf59e0b"
       ]
     },
     {
-      "text": "On the sidewalk, they cracked the shell open.",
+      "text": "You try to exit but the door vanishes suddenly now.",
       "color": [
-        "0x050505",
-        "0x3f3f46"
+        "0x3b0764",
+        "0xf43f5e"
       ]
     },
     {
-      "text": "The yolk inside was already hard-boiled and dark.",
+      "text": "The page flips automatically to a new chapter for you.",
       "color": [
-        "0x0b0b0b",
-        "0x78350f"
+        "0x052e16",
+        "0x38bdf8"
       ]
     },
     {
-      "text": "Hard-boiled yolks do not happen inside a raw shell.",
+      "text": "Your character repeats the same looping adventure again and again.",
       "color": [
-        "0x000000",
-        "0x4c1d95"
+        "0x1e293b",
+        "0xa855f7"
       ]
     },
     {
-      "text": "That egg should never have been warm that long.",
+      "text": "Memories fade but the quest progress never dies in you.",
       "color": [
-        "0x000000",
-        "0x7f1d1d"
+        "0x1e1b4b",
+        "0x22c55e"
       ]
     },
     {
-      "text": "Then they looked at the carton they were holding.",
+      "text": "A twist reveals the diary wrote your fate instead now.",
       "color": [
-        "0x0a0a0a",
-        "0x1e3a8a"
+        "0x0c4a6e",
+        "0xf59e0b"
       ]
     },
     {
-      "text": "Every space inside was completely empty.",
+      "text": "You realize the server itself is the true author now.",
       "color": [
-        "0x050505",
-        "0x3f3f46"
+        "0x3b0764",
+        "0xf43f5e"
       ]
     },
     {
-      "text": "There had never been an egg in it.",
+      "text": "You stop reading but the story continues silently in server.",
       "color": [
-        "0x0b0b0b",
-        "0x78350f"
+        "0x052e16",
+        "0x38bdf8"
       ]
     },
     {
-      "text": "The machine gave them something that should not exist.",
+      "text": "The first line glows waiting for you to begin again.",
       "color": [
-        "0x000000",
-        "0x4c1d95"
-      ]
-    },
-    {
-      "text": "The buyer never saw that vending machine again.",
-      "color": [
-        "0x000000",
-        "0x7f1d1d"
+        "0x1e293b",
+        "0xa855f7"
       ]
     }
   ]

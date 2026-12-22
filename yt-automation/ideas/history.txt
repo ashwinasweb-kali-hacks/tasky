@@ -3,3 +3,4 @@ In this town, everyone must clap when the lighthouse blinks. One kid keeps his h
 [roblox] In a Roblox obby, one door only opens if you stop moving. A player waits under it.
 [town] In Bramble Bay, every window must be open at high tide. One kid breaks the rule by closing a window before high tide.
 [zack] In Tokyo, vending machines sell fresh eggs at 3 AM; a midnight buyer cracks one open to find the yolk already hard-boiled, and the carton is completely empty.
+[roblox] A wanderer finds a hidden diary that auto-generates its own side quests and drags him into looping adventures he never planned.
