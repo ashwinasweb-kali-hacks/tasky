@@ -1,118 +1,125 @@
 {
-  "idea": "In Bramble Bay, every window must be open at high tide. One kid breaks the rule by closing a window before high tide.",
-  "style": "town",
-  "title": "The Open Window Rule of Bramble Bay",
-  "description": "A kid learns why windows open at high tide.\nA broken rule brings the sea close. #shorts #bramblebay #story",
+  "idea": "In Tokyo, vending machines sell fresh eggs at 3 AM; a midnight buyer cracks one open to find the yolk already hard-boiled, and the carton is completely empty.",
+  "style": "zack",
+  "title": "Tokyo's Midnight Egg Vending Machine",
+  "description": "A Tokyo vending machine sells eggs at night.\nOne buyer found an impossible egg and an empty carton.",
   "hashtags": [
     "#shorts",
-    "#bramblebay",
-    "#story"
+    "#darkfacts",
+    "#tokyo"
   ],
-  "thumbnailText": "Open Window Rule",
+  "thumbnailText": "Midnight Egg Mystery",
   "scenes": [
     {
-      "text": "In Bramble Bay, windows must open at high tide.",
+      "text": "This is what happens when you buy midnight eggs in Tokyo.",
       "color": [
-        "0x0f172a",
-        "0x7c3aed"
+        "0x000000",
+        "0x7f1d1d"
       ]
     },
     {
-      "text": "Every house watches the sea rise each brand new morn.",
+      "text": "Tokyo vending machines sell fresh eggs around the clock.",
       "color": [
-        "0x1e1b4b",
-        "0xdb2777"
+        "0x0a0a0a",
+        "0x1e3a8a"
       ]
     },
     {
-      "text": "Closing one before high tide breaks the town's rule strict.",
+      "text": "Some machines sit outside with no refrigeration at all.",
       "color": [
-        "0x052e16",
-        "0x0d9488"
+        "0x050505",
+        "0x3f3f46"
       ]
     },
     {
-      "text": "Mia closes window early, thinking it keeps out all waves.",
+      "text": "Eggs heat up quickly in the warm night air, uncooled.",
       "color": [
-        "0x450a0a",
-        "0xf59e0b"
+        "0x0b0b0b",
+        "0x78350f"
       ]
     },
     {
-      "text": "Water slips under the closed glass spreading softly gray mist.",
+      "text": "Warm shells let bacteria grow fast inside the egg.",
       "color": [
-        "0x111827",
-        "0x2563eb"
+        "0x000000",
+        "0x4c1d95"
       ]
     },
     {
-      "text": "Mia feels scared as damp carpet spreads beneath her feet.",
+      "text": "A lone buyer approached one machine just after 3 AM.",
       "color": [
-        "0x2e1065",
-        "0xec4899"
+        "0x000000",
+        "0x7f1d1d"
       ]
     },
     {
-      "text": "Sea does not punish, it simply remembers every window today.",
+      "text": "They bought a single egg and walked away quickly.",
       "color": [
-        "0x0f172a",
-        "0x7c3aed"
+        "0x0a0a0a",
+        "0x1e3a8a"
       ]
     },
     {
-      "text": "Kid realizes rule keeps the air safe bright and calm.",
+      "text": "On the sidewalk, they cracked the shell open.",
       "color": [
-        "0x1e1b4b",
-        "0xdb2777"
+        "0x050505",
+        "0x3f3f46"
       ]
     },
     {
-      "text": "Window opens wide, tide washes the fear gently away now.",
+      "text": "The yolk inside was already hard-boiled and dark.",
       "color": [
-        "0x052e16",
-        "0x0d9488"
+        "0x0b0b0b",
+        "0x78350f"
       ]
     },
     {
-      "text": "Bramble Bay breathes windows open hearts mend so gently today.",
+      "text": "Hard-boiled yolks do not happen inside a raw shell.",
       "color": [
-        "0x450a0a",
-        "0xf59e0b"
+        "0x000000",
+        "0x4c1d95"
       ]
     },
     {
-      "text": "Open windows invite the sea's gentle kiss bright each morn.",
+      "text": "That egg should never have been warm that long.",
       "color": [
-        "0x111827",
-        "0x2563eb"
+        "0x000000",
+        "0x7f1d1d"
       ]
     },
     {
-      "text": "Rule stays true love grows with every high tide now.",
+      "text": "Then they looked at the carton they were holding.",
       "color": [
-        "0x2e1065",
-        "0xec4899"
+        "0x0a0a0a",
+        "0x1e3a8a"
       ]
     },
     {
-      "text": "Kid promises windows will always open before high tide today.",
+      "text": "Every space inside was completely empty.",
       "color": [
-        "0x0f172a",
-        "0x7c3aed"
+        "0x050505",
+        "0x3f3f46"
       ]
     },
     {
-      "text": "In Bramble Bay, windows must open at high tide.",
+      "text": "There had never been an egg in it.",
       "color": [
-        "0x1e1b4b",
-        "0xdb2777"
+        "0x0b0b0b",
+        "0x78350f"
       ]
     },
     {
-      "text": "In Bramble Bay, windows must open at high tide.",
+      "text": "The machine gave them something that should not exist.",
       "color": [
-        "0x052e16",
-        "0x0d9488"
+        "0x000000",
+        "0x4c1d95"
+      ]
+    },
+    {
+      "text": "The buyer never saw that vending machine again.",
+      "color": [
+        "0x000000",
+        "0x7f1d1d"
       ]
     }
   ]
