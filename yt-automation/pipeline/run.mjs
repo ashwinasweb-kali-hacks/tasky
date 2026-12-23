@@ -3,13 +3,13 @@ import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { epNumber } from './common.mjs';
+import { nextEpNumber } from './common.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const steps = ['01-pick-idea.mjs', '02-script.mjs', '03-voice.mjs', '04-render.mjs', '05-upload.mjs'];
 
-// One episode number for the whole run, so every step works on the same files.
-if (!process.env.EP_N) process.env.EP_N = String(epNumber());
+// One NEW episode number for the whole run, so every step works on the same files.
+if (!process.env.EP_N) process.env.EP_N = String(nextEpNumber());
 console.log(`Episode ${process.env.EP_N}`);
 
 for (const step of steps) {

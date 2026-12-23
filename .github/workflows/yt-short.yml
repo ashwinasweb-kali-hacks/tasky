@@ -36,6 +36,9 @@ jobs:
   short:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    concurrency:
+      group: yt-short
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
@@ -122,5 +125,11 @@ jobs:
           git add yt-automation/ideas yt-automation/scripts yt-automation/uploads
           if ! git diff --cached --quiet; then
             git commit -m "Add episode notes from run ${{ github.run_number }}"
-            git push
+            # Rebase on any new commit on main, then try the push up to 3 times.
+            for i in 1 2 3; do
+              git pull --rebase --autostash -q || true
+              if git push -q; then break; fi
+              echo "Push failed, try $i of 3."
+              sleep 5
+            done
           fi

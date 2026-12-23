@@ -37,16 +37,20 @@ const style = names.includes(wanted) ? wanted : names[pastIdeas.length % names.l
 let idea = (a.idea || process.env.IDEA || '').trim();
 
 if (!idea && llmConfigured() && !dry) {
+  // Keep the prompt small: a year of 3 videos a day is over 1000 past ideas.
+  const recent = pastIdeas.slice(-60);
+  const seen = new Set(pastIdeas.map((x) => x.trim().toLowerCase()));
   const out = await askJson(
     'You write short video ideas for vertical shorts. Always reply with JSON only.',
     `${STYLES[style]}\n` +
-      `Do not repeat any of these past ideas:\n${pastIdeas.join('\n') || '(none)'}\n` +
+      `Do not repeat any of these past ideas:\n${recent.join('\n') || '(none)'}\n` +
       `Reply as {"ideas":["...","..."]}`,
+    { validate: (d) => (Array.isArray(d.ideas) && d.ideas.some((x) => typeof x === 'string' && x.trim()) ? null : 'no ideas') },
   );
   const list = (out.ideas || []).filter((x) => typeof x === 'string' && x.trim());
   if (!list.length) throw new Error('LLM returned no ideas');
   write(join(paths.ideas, 'today.md'), '# Ideas\n\n' + list.map((x, i) => `${i + 1}. ${x}`).join('\n') + '\n');
-  idea = list[0].trim();
+  idea = (list.find((x) => !seen.has(x.trim().toLowerCase())) || list[0]).trim();
 }
 
 if (!idea && dry) idea = DEMO[style];

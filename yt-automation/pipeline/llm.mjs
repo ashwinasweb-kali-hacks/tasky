@@ -20,7 +20,9 @@ export function llmConfigured() {
   return Boolean(process.env.LLM_API_KEY);
 }
 
-export async function askJson(system, user) {
+// opts.validate(data) can return an error text; the model answer is then skipped
+// and the next model is tried.
+export async function askJson(system, user, opts = {}) {
   const key = process.env.LLM_API_KEY;
   if (!key) throw new Error('LLM_API_KEY is not set');
   const base = (process.env.LLM_BASE_URL || 'https://openrouter.ai/api/v1').replace(/\/$/, '');
@@ -58,11 +60,34 @@ export async function askJson(system, user) {
         }
         throw new Error(msg);
       }
-      const data = await res.json();
-      const text = data.choices?.[0]?.message?.content ?? '';
+      let out;
+      try {
+        out = await res.json();
+      } catch (e) {
+        lastErr = new Error(`LLM bad response body from ${model}: ${e.message}`);
+        continue;
+      }
+      const text = out.choices?.[0]?.message?.content ?? '';
       const m = /\{[\s\S]*\}/.exec(text);
-      if (!m) throw new Error('LLM did not return JSON: ' + text.slice(0, 200));
-      return JSON.parse(m[0]);
+      if (!m) {
+        lastErr = new Error(`LLM did not return JSON (${model}): ` + text.slice(0, 200));
+        continue;
+      }
+      let data;
+      try {
+        data = JSON.parse(m[0]);
+      } catch (e) {
+        lastErr = new Error(`LLM returned bad JSON (${model}): ${e.message}`);
+        continue;
+      }
+      if (opts.validate) {
+        const bad = opts.validate(data);
+        if (bad) {
+          lastErr = new Error(`LLM bad answer (${model}): ${bad}`);
+          continue;
+        }
+      }
+      return data;
     }
     if (pass === 0) await new Promise((r) => setTimeout(r, 5000));
   }

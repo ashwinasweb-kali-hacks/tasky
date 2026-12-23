@@ -54,7 +54,26 @@ if (!YT_CLIENT_ID || !YT_CLIENT_SECRET || !YT_REFRESH_TOKEN) {
   throw new Error('Set YT_CLIENT_ID, YT_CLIENT_SECRET and YT_REFRESH_TOKEN.');
 }
 
-const tokRes = await fetch('https://oauth2.googleapis.com/token', {
+// Network errors and 5xx are temporary. Try again, up to 3 times.
+async function fetchRetry(url, init, tries = 3) {
+  let lastErr;
+  for (let i = 0; i < tries; i++) {
+    try {
+      const res = await fetch(url, { ...init, signal: AbortSignal.timeout(120000) });
+      if (res.status >= 500 && i < tries - 1) {
+        await new Promise((r) => setTimeout(r, 3000 * (i + 1)));
+        continue;
+      }
+      return res;
+    } catch (e) {
+      lastErr = e;
+      if (i < tries - 1) await new Promise((r) => setTimeout(r, 3000 * (i + 1)));
+    }
+  }
+  throw lastErr;
+}
+
+const tokRes = await fetchRetry('https://oauth2.googleapis.com/token', {
   method: 'POST',
   headers: { 'content-type': 'application/x-www-form-urlencoded' },
   body: new URLSearchParams({
@@ -68,7 +87,7 @@ if (!tokRes.ok) throw new Error(`token ${tokRes.status}: ${(await tokRes.text())
 const { access_token } = await tokRes.json();
 
 const bytes = readFileSync(video);
-const start = await fetch(
+const start = await fetchRetry(
   'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',
   {
     method: 'POST',
@@ -85,7 +104,7 @@ if (!start.ok) throw new Error(`upload start ${start.status}: ${(await start.tex
 const location = start.headers.get('location');
 if (!location) throw new Error('no upload location returned');
 
-const put = await fetch(location, {
+const put = await fetchRetry(location, {
   method: 'PUT',
   headers: { 'content-type': 'video/mp4', 'content-length': String(bytes.length) },
   body: bytes,

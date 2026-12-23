@@ -147,8 +147,16 @@ if (dry || !llmConfigured()) {
       'Also write a title (max 90 chars), a description (2 short lines plus 3 hashtags, one must be #shorts), ' +
       'and 2-4 thumbnail words. No clickbait, no fake claims, no copied text.\n' +
       'Reply as {"title":"...","description":"...","hashtags":["#..."],"thumbnailText":"...","scenes":[{"text":"..."}]}',
+    {
+      validate: (d) => {
+        const scenes = Array.isArray(d.scenes) ? d.scenes.filter((s) => String(s?.text ?? '').trim()) : [];
+        const count = scenes.map((s) => String(s.text)).join(' ').split(/\s+/).filter(Boolean).length;
+        if (scenes.length < 8) return `only ${scenes.length} scenes`;
+        if (count < 70) return `only ${count} words`;
+        return null;
+      },
+    },
   );
-  if (!Array.isArray(out.scenes) || !out.scenes.length) throw new Error('LLM returned no scenes');
   const pal = PALETTES[style];
   data = {
     idea: current.idea,
