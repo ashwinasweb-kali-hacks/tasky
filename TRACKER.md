@@ -28,7 +28,7 @@ Submitted is not banked. Only the "approved" column counts.
 | CLIPER X OS (Python desktop shell) | repo https://github.com/ashwinasweb-kali-hacks/CLIPER-X-OS | 2.50 h (cleanyourtv 2.47 + cliperx_blueprint 0.03) | 25 | no | no |
 | FreeLLMAPI | repo exists, not yet submitted | 32.56 h | 326 | no | no |
 | Portfolio page (`portfolio/index.html`) | static page listing Tasky, Jarvis, CLIPER X OS | see Hackatime project `portfolio` | — | no | no |
-| YouTube Shorts automation (`yt-automation/`) | pipeline, phone-button Worker and APK built; dry runs pass; Worker not deployed yet | see Hackatime project `yt-automation` | — | no | no |
+| YouTube Shorts automation (`yt-automation/`) | live: schedule makes 3 private Shorts a day (runs 17, 19–22 passed); Worker on Cloudflare; APK not yet on phone | see Hackatime project `yt-automation` | — | no | no |
 
 Planned portfolio: 6–10 projects of 15–60 hours each, mixed stacks. Add rows
 as projects start.
@@ -83,22 +83,25 @@ opens each project and finds no repo, no README and no demo.
 `bun run hours` — pulls Hackatime and rewrites the AUTO block below.
 
 <!-- AUTO:start — written by scripts/hackatime.mjs, run `bun run hours` -->
-Generated 2026-12-19 16:18 UTC, range 2026-12-01 → 2026-12-19.
+Generated 2026-12-23 15:25 UTC, range 2026-12-01 → 2026-12-23.
 
 | Project | Tracked | Fragments expected |
 | --- | --- | --- |
-| FreeLLMAPI | 17.91 h | 179 |
+| FreeLLMAPI | 17.99 h | 179 |
+| game test | 5.87 h | 58 |
 | Tasky | 5.64 h | 56 |
-| mobileassistant | 2.69 h | 26 |
+| mobileassistant | 4.96 h | 49 |
 | maps | 1.03 h | 10 |
-| Other | 0.67 h | 6 |
+| Other | 0.98 h | 9 |
+| jarvis-444-main | 0.89 h | 8 |
+| \ | 0.47 h | 4 |
 | perform-a-comprehensive-read-only-audit | 0.12 h | 1 |
 | arcade-game | 0.06 h | 0 |
-| **Total, since 2026-12-01** | **28.13 h** | **281** |
+| **Total, since 2026-12-01** | **38.02 h** | **380** |
 
 - Hours approved by a reviewer: **0 h**. Banked fragments: **0** of 3020.
-- Left to approve: **302.0 h** (3,020 fragments), in **7.3 weeks**.
-- Needed pace: **41.4 h/week** to reach 2027-02-08.
-- Last 14 days: **15.31 h** tracked → **7.7 h/week**. At that pace the target date arrives with **246.1 h short** (2,461 fragments).
-- Projected finish at the current pace: **2027-09-22**. Reassess on 2027-01-10.
+- Left to approve: **302.0 h** (3,020 fragments), in **6.7 weeks**.
+- Needed pace: **45.1 h/week** to reach 2027-02-08.
+- Last 14 days: **22.64 h** tracked → **11.3 h/week**. At that pace the target date arrives with **226.2 h short** (2,262 fragments).
+- Projected finish at the current pace: **2027-06-28**. Reassess on 2027-01-10.
 <!-- AUTO:end -->

@@ -238,3 +238,54 @@ Next:
 3. Add GitHub secrets `LLM_API_KEY`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET`,
    `YT_REFRESH_TOKEN`; keep `UPLOAD_PRIVACY=private`; run `yt-short.yml` once
    by hand and fix what fails.
+
+## Session 10 — the YouTube pipeline goes live, and a year of daily runs
+
+The pipeline now works end to end from GitHub Actions. Runs 17, 19, 20 and 21
+(scheduled) and run 22 (by hand) each made a video, uploaded it as a private
+YouTube Short and committed the episode notes back to `main`.
+
+What went wrong and what changed:
+
+- Run 14 was cancelled at 9 minutes. The idea step took 25 s; the script step
+  waited about 8 minutes on a free OpenRouter model. `llm.mjs` now has a 180 s
+  limit per request and a 300 s limit per call. A timeout, a bad response, bad
+  JSON or a failed check moves on to the next free model.
+- The `YT_CLIENT_ID` secret had a trailing line break (length 73 instead of
+  72), so Google said `invalid_client`. `05-upload.mjs` now trims spaces and
+  line breaks from the three OAuth values. The upload also retries network
+  errors and 5xx up to 3 times.
+- Every run used the same episode number, because `run.mjs` called
+  `epNumber()` (the latest number) instead of `nextEpNumber()`. Runs 17–21
+  all wrote `ep_003` and overwrote each other (4 uploads, all named `ep_003`).
+  Run 22 made `ep_004` correctly.
+- The idea prompt sent every past idea back to the model. It now sends only
+  the last 60, and picks the first new idea in the list.
+- A script answer with fewer than 8 scenes or fewer than 70 words is now
+  rejected and the next model is tried.
+- The workflow has a `concurrency` group for `yt-short` (one run at a time)
+  and the notes commit rebases on new commits and retries the push 3 times.
+- Commit `50c5c8c`: trim OAuth whitespace and LLM timeouts.
+- Commit `dfc9e8d`: new episode number per run, LLM failover on bad output,
+  upload retry, safe notes push.
+
+Checks run: `node --check` on every pipeline file, 13 tests pass in
+`yt-automation`, and a mocked `askJson` test showed the failover order
+(`openrouter/free` -> `gemma` -> `glm`). Run 22: episode 4, style zack,
+16 scenes, 55.6 s, uploaded private as `vFUIAp74iPA`
+(https://youtu.be/vFUIAp74iPA).
+
+For 3 videos a day for a year: the schedule is 03:30, 09:00 and 15:30 UTC
+(09:00, 14:30 and 21:00 IST), every day. The repo is public, so Actions
+minutes are free. Commits from each run keep the schedule active. The free
+OpenRouter model list can change or run out on a given day; the fallback list
+and retries cover most of that. I did not test a full year.
+
+Agent wrote all of this session's code, the run checks and this entry. I have
+not hand-edited any of it.
+
+Next:
+
+1. Watch the first 5–7 private videos, then set `UPLOAD_PRIVACY=public`.
+2. Optionally re-paste `YT_CLIENT_ID` without the line break.
+3. Run the monitor workflow once and check the APK on the phone.
