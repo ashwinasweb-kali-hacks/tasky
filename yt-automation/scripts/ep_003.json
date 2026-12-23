@@ -1,118 +1,111 @@
 {
-  "idea": "A wanderer finds a hidden diary that auto-generates its own side quests and drags him into looping adventures he never planned.",
-  "style": "roblox",
-  "title": "A wanderer finds a diary that writes its own quests",
-  "description": "A wanderer discovers a diary that writes itself. The adventure pulls him into unplanned loops.",
+  "idea": "In Cedar Hollow, everyone must hum the town anthem at sunrise, but one kid whistles a different tune.",
+  "style": "town",
+  "title": "Cedar Hollow Dawn: One Whistle Changes Everything",
+  "description": "A town hums at sunrise.\nOne kid whistles his own song.\n#shorts #CedarHollow #Whistle",
   "hashtags": [
     "#shorts",
-    "#roblox",
-    "#quest"
+    "#CedarHollow",
+    "#Whistle"
   ],
-  "thumbnailText": "diary adventure loop",
+  "thumbnailText": "Whistle at Dawn",
   "scenes": [
     {
-      "text": "You find a diary that writes its own quests here.",
+      "text": "In Cedar Hollow sunrise demands a loud humming chant every morning",
       "color": [
-        "0x1e1b4b",
-        "0x22c55e"
+        "0x0f172a",
+        "0x7c3aed"
       ]
     },
     {
-      "text": "Pages glow faintly as you spawn in server dusk tonight.",
+      "text": "Every resident opens mouths together at early bright dawn softly today",
       "color": [
-        "0x0c4a6e",
+        "0x1e1b4b",
+        "0xdb2777"
+      ]
+    },
+    {
+      "text": "The anthem rises like a warm golden blanket covering all gently",
+      "color": [
+        "0x052e16",
+        "0x0d9488"
+      ]
+    },
+    {
+      "text": "But Milo hears a different rhythm deep inside his heart today",
+      "color": [
+        "0x450a0a",
         "0xf59e0b"
       ]
     },
     {
-      "text": "A quest marker pulses without you asking for it now.",
+      "text": "He whistles a bright tune only he knows by heart softly",
       "color": [
-        "0x3b0764",
-        "0xf43f5e"
+        "0x111827",
+        "0x2563eb"
       ]
     },
     {
-      "text": "The diary text shifts each time you read a line.",
+      "text": "Neighbors glance confused by his unexpected clear sound echoing through streets",
       "color": [
-        "0x052e16",
-        "0x38bdf8"
+        "0x2e1065",
+        "0xec4899"
       ]
     },
     {
-      "text": "You accept a mission you never chose or wanted today.",
+      "text": "The mayor frowns yet the melody spreads quickly across town today",
       "color": [
-        "0x1e293b",
-        "0xa855f7"
+        "0x0f172a",
+        "0x7c3aed"
       ]
     },
     {
-      "text": "New objectives spawn around every building constantly in your inventory.",
+      "text": "Children smile copying his brave whistle with joy and bright hope",
       "color": [
         "0x1e1b4b",
-        "0x22c55e"
+        "0xdb2777"
       ]
     },
     {
-      "text": "A strange rule locks finishes or resets the loop now.",
+      "text": "Old songs fade while new notes fill air with light soft",
       "color": [
-        "0x0c4a6e",
+        "0x052e16",
+        "0x0d9488"
+      ]
+    },
+    {
+      "text": "Milo feels the town heartbeat change gently now forever deep inside",
+      "color": [
+        "0x450a0a",
         "0xf59e0b"
       ]
     },
     {
-      "text": "You try to exit but the door vanishes suddenly now.",
+      "text": "Even the mayor hums Milo's secret line softly together every morning",
       "color": [
-        "0x3b0764",
-        "0xf43f5e"
+        "0x111827",
+        "0x2563eb"
       ]
     },
     {
-      "text": "The page flips automatically to a new chapter for you.",
+      "text": "Sunrise still calls but now we all whistle together proudly bright",
       "color": [
-        "0x052e16",
-        "0x38bdf8"
+        "0x2e1065",
+        "0xec4899"
       ]
     },
     {
-      "text": "Your character repeats the same looping adventure again and again.",
+      "text": "The town sings different yet united at dawn every day now",
       "color": [
-        "0x1e293b",
-        "0xa855f7"
+        "0x0f172a",
+        "0x7c3aed"
       ]
     },
     {
-      "text": "Memories fade but the quest progress never dies in you.",
+      "text": "In Cedar Hollow sunrise demands a loud humming chant every morning",
       "color": [
         "0x1e1b4b",
-        "0x22c55e"
-      ]
-    },
-    {
-      "text": "A twist reveals the diary wrote your fate instead now.",
-      "color": [
-        "0x0c4a6e",
-        "0xf59e0b"
-      ]
-    },
-    {
-      "text": "You realize the server itself is the true author now.",
-      "color": [
-        "0x3b0764",
-        "0xf43f5e"
-      ]
-    },
-    {
-      "text": "You stop reading but the story continues silently in server.",
-      "color": [
-        "0x052e16",
-        "0x38bdf8"
-      ]
-    },
-    {
-      "text": "The first line glows waiting for you to begin again.",
-      "color": [
-        "0x1e293b",
-        "0xa855f7"
+        "0xdb2777"
       ]
     }
   ]
