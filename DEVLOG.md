@@ -344,6 +344,11 @@ now aims for about 90 s on town and roblox (tempo 0.80 to 1.25) and keeps the
 60 s fit only on zack. The script check now wants at least 175 words on long
 stories.
 
+Run 29 failed in `02-script.mjs`: the free models were slow, one 180 s
+timeout ate most of the 300 s total, and no script came back. `llm.mjs` now
+gives each model 90 s and the whole call 420 s, so more models get a turn.
+The 25 min job limit still fits.
+
 Next:
 
 1. Add GitHub secret `TRIGGER_KEY` so scene pictures load in Actions.

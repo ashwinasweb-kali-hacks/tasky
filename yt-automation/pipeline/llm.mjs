@@ -20,8 +20,9 @@ export const DEFAULT_MODELS = [
 // 400 includes "model is not a valid model ID" for a free slug that was removed.
 const RETRY_STATUS = new Set([400, 404, 429, 500, 502, 503, 504]);
 // A slow free model must not hang the job. Limits per askJson call.
-const REQUEST_TIMEOUT_MS = 180000;
-const TOTAL_TIMEOUT_MS = 300000;
+// One slow model gets 90 s, so more models get a turn inside the 420 s total.
+const REQUEST_TIMEOUT_MS = 90000;
+const TOTAL_TIMEOUT_MS = 420000;
 const MODELS_TIMEOUT_MS = 10000;
 
 export function llmConfigured() {
