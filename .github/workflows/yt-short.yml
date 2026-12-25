@@ -35,7 +35,7 @@ permissions:
 jobs:
   short:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     concurrency:
       group: yt-short
       cancel-in-progress: false
@@ -61,6 +61,7 @@ jobs:
           base=https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/amy/medium
           curl -fsSL -o yt-automation/audio/en_US-amy-medium.onnx "$base/en_US-amy-medium.onnx"
           curl -fsSL -o yt-automation/audio/en_US-amy-medium.onnx.json "$base/en_US-amy-medium.onnx.json"
+          curl -fsSL -o yt-automation/audio/Anton-Regular.ttf https://github.com/google/fonts/raw/main/ofl/anton/Anton-Regular.ttf
 
       - name: Check secrets
         env:
@@ -109,6 +110,12 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          # Scene pictures come from the Worker /image route (Cloudflare Workers AI).
+          # The image key is the phone trigger key. No key: gradient backgrounds.
+          IMAGE_URL: ${{ vars.IMAGE_URL || 'https://yt-short-button.inky-healer.workers.dev/image' }}
+          IMAGE_KEY: ${{ secrets.TRIGGER_KEY }}
+          CAPTION_FONT: Anton
+          FONT_PATH: yt-automation/audio/Anton-Regular.ttf
         run: node yt-automation/pipeline/run.mjs
 
       - name: Keep the video as an artifact

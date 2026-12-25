@@ -41,7 +41,9 @@ Phone page -> Cloudflare Worker (`worker/`) -> GitHub Actions
 
 1. Push this repo to GitHub.
 2. GitHub repo > Settings > Secrets and variables > Actions. Add secrets:
-   `LLM_API_KEY`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`.
+   `LLM_API_KEY`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`,
+   and `TRIGGER_KEY` (the same key you type on the phone page; it unlocks
+   the scene pictures from the Worker).
    Add variables `LLM_BASE_URL` and `LLM_MODEL` for your free LLM provider.
 3. From `yt-automation/worker`, run `npx wrangler deploy`. Then set secrets
    `TRIGGER_KEY` and `GITHUB_TOKEN` (fine-grained, Actions read + write), and
@@ -57,30 +59,36 @@ node pipeline/run.mjs --dry-run --idea="Your idea here"
 bun test worker
 ```
 
-Style: gradient background + big captions + voice, 1080x1920, made with
-FFmpeg only. No Roblox footage in the cloud: Roblox Studio cannot record
-headless.
+Style: one AI picture per 1-2 caption lines with a slow push in or pull
+out, 2-3 word captions in the lower third, voice, a quiet music bed and
+sound effects, 1080x1920. Made with FFmpeg only. No Roblox footage in the
+cloud: Roblox Studio cannot record headless.
 
 ## Video styles
 
-The pipeline makes 60-second vertical Shorts with voice, captions and
-synthesized sound effects. Style rotates on every run (`STYLE=town|zack|roblox`
-to force one):
+Style rotates on every run (`STYLE=town|zack|roblox` to force one):
 
-- `town` — "In this town" strange-rule story, pitched-up story voice.
+- `town` — "In this town" story, about 90-110 seconds, one strange rule and
+  one kid who breaks it. Fixed cast, first person, story voice.
 - `zack` — dark-fact narration in the style of Zack D. Films (original text),
-  deep narrator voice, dark red/black backgrounds.
-- `roblox` — Roblox-style story narration, pitched-up voice. It has no Roblox
-  footage; add your own recording over the output if you want gameplay.
+  about 40-50 seconds, deep narrator voice, one picture per line.
+- `roblox` — Roblox-style story, about 90-110 seconds, pitched-up voice.
+  It has no Roblox footage; the pictures are AI-made game scenes.
 
-Sound effects (a low boom and a noise whoosh at scene changes) are made by
-FFmpeg itself, so no audio files are needed.
+Scene pictures come from the Worker route `/image` (Cloudflare Workers AI,
+free 10,000 Neurons a day). The pipeline sends `TRIGGER_KEY` as `x-image-key`.
+A story uses about 10-14 pictures, so 3 videos a day fits the free daily
+budget. With no `TRIGGER_KEY` secret the video uses gradient backgrounds.
+
+Every title ends with one emoji. Sound effects (a low boom and a noise whoosh
+at scene changes) and the music bed are made by FFmpeg itself, so no audio
+files are needed and nothing is paid.
 
 ## Daily jobs
 
 | Workflow | When | What |
 | --- | --- | --- |
-| `yt-short.yml` | 3 times a day: 03:30, 09:00, 15:30 UTC (09:00, 14:30, 21:00 IST), or the phone button | picks an idea, writes the script, voice, sound effects, renders, uploads |
+| `yt-short.yml` | 3 times a day: 03:30, 09:00, 15:30 UTC (09:00, 14:30, 21:00 IST), or the phone button | picks an idea, writes the script, voice, scene pictures, music, renders, uploads |
 | `yt-monitor.yml` | every day 06:00 UTC | checks subs and watch hours, writes `uploads/monetization.md`, opens an issue when a tier is reached |
 | `build-apk.yml` | manual | builds the Android WebView app and attaches the APK to a GitHub Release |
 
