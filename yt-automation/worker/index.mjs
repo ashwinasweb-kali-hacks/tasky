@@ -84,6 +84,37 @@ function json(body, status = 200) {
   });
 }
 
+const AI_MODEL = '@cf/black-forest-labs/flux-1-schnell';
+
+// Scene image for one caption line, made with Cloudflare Workers AI.
+// The pipeline sends the phone trigger key (or IMAGE_KEY) as x-image-key.
+async function handleImage(request, env, url) {
+  const key = env.IMAGE_KEY || env.TRIGGER_KEY;
+  if (!key || request.headers.get('x-image-key') !== key) {
+    return json({ error: 'bad image key' }, 401);
+  }
+  if (!env.AI) return json({ error: 'Workers AI binding is not set' }, 500);
+  const prompt = (url.searchParams.get('prompt') || '').trim().slice(0, 1800);
+  if (!prompt) return json({ error: 'prompt is required' }, 400);
+  let out;
+  try {
+    out = await env.AI.run(AI_MODEL, { prompt, steps: 4 });
+  } catch (e) {
+    return json({ error: 'image generation failed', detail: String(e?.message || e).slice(0, 200) }, 502);
+  }
+  const b64 = out && out.image;
+  if (!b64) return json({ error: 'no image in AI answer' }, 502);
+  let bytes;
+  try {
+    bytes = Uint8Array.from(atob(b64), (c) => c.codePointAt(0));
+  } catch {
+    return json({ error: 'AI answer is not base64' }, 502);
+  }
+  return new Response(bytes, {
+    headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=86400', ...CORS },
+  });
+}
+
 export async function handle(request, env, fetchImpl = fetch) {
   const url = new URL(request.url);
 
@@ -91,6 +122,9 @@ export async function handle(request, env, fetchImpl = fetch) {
   if (url.pathname === '/health') return json({ ok: true });
   if (url.pathname === '/' && request.method === 'GET') {
     return new Response(PAGE, { headers: { 'content-type': 'text/html; charset=utf-8' } });
+  }
+  if (url.pathname === '/image' && request.method === 'GET') {
+    return handleImage(request, env, url);
   }
 
   if (url.pathname === '/trigger' && request.method === 'POST') {

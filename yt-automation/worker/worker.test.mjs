@@ -97,6 +97,52 @@ describe('worker', () => {
     expect(out.status).toBe(422);
   });
 
+  test('GET /image without a key is 401 and does not call AI', async () => {
+    let called = false;
+    const ai = { run: async () => { called = true; return { image: '' }; } };
+    const res = await handle(req('/image?prompt=a%20cat'), { TRIGGER_KEY: 'secret-key', AI: ai });
+    expect(res.status).toBe(401);
+    expect(called).toBe(false);
+  });
+
+  test('GET /image returns the AI image bytes as JPEG', async () => {
+    let seen;
+    const jpeg = new Uint8Array([0xff, 0xd8, 0xff, 0xd9]);
+    const ai = {
+      run: async (model, input) => {
+        seen = { model, input };
+        return { image: Buffer.from(jpeg).toString('base64') };
+      },
+    };
+    const res = await handle(req('/image?prompt=dark%20hallway', { headers: { 'x-image-key': 'secret-key' } }), {
+      TRIGGER_KEY: 'secret-key',
+      AI: ai,
+    });
+    expect(res.status).toBe(200);
+    expect(res.headers.get('content-type')).toBe('image/jpeg');
+    expect(seen.model).toBe('@cf/black-forest-labs/flux-1-schnell');
+    expect(seen.input).toEqual({ prompt: 'dark hallway', steps: 4 });
+    expect(new Uint8Array(await res.arrayBuffer())).toEqual(jpeg);
+  });
+
+  test('GET /image with no prompt is 400', async () => {
+    const ai = { run: async () => ({ image: 'AAAA' }) };
+    const res = await handle(req('/image', { headers: { 'x-image-key': 'secret-key' } }), {
+      TRIGGER_KEY: 'secret-key',
+      AI: ai,
+    });
+    expect(res.status).toBe(400);
+  });
+
+  test('GET /image turns an AI error into 502', async () => {
+    const ai = { run: async () => { throw new Error('rate limited'); } };
+    const res = await handle(req('/image?prompt=x', { headers: { 'x-image-key': 'secret-key' } }), {
+      TRIGGER_KEY: 'secret-key',
+      AI: ai,
+    });
+    expect(res.status).toBe(502);
+  });
+
   test('missing config is 500', async () => {
     const res = await handle(
       req('/trigger', { method: 'POST', headers: { 'x-trigger-key': 'secret-key' }, body: '{}' }),
