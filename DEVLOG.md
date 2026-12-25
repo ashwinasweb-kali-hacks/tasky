@@ -335,6 +335,15 @@ stopped the run instead of trying the next model. `llm.mjs` now tries the
 current free models, adds the live `:free` list from OpenRouter at the end,
 and moves to the next model on a 400 too. A mock test showed the failover.
 
+Run 28 (by hand) then passed: ep_005, roblox, 24 scenes, private
+https://youtu.be/Z2NkpR5FZxY. But the log showed `IMAGE_KEY:` empty, so the
+GitHub secret `TRIGGER_KEY` is not set and the video used gradient
+backgrounds. The run also showed the long roblox script (191 words) came out
+as 48 s, because `03-voice.mjs` still squeezed every voice to fit 60 s. It
+now aims for about 90 s on town and roblox (tempo 0.80 to 1.25) and keeps the
+60 s fit only on zack. The script check now wants at least 175 words on long
+stories.
+
 Next:
 
 1. Add GitHub secret `TRIGGER_KEY` so scene pictures load in Actions.

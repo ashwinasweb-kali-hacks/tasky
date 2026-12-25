@@ -188,7 +188,7 @@ if (dry || !llmConfigured()) {
         const pictures = scenes.filter((s) => String(s.image ?? '').trim()).length;
         if (longForm) {
           if (scenes.length < 14) return `only ${scenes.length} scenes`;
-          if (count < 150) return `only ${count} words`;
+          if (count < 175) return `only ${count} words`;
           if (pictures < 6) return `only ${pictures} pictures`;
         } else {
           if (scenes.length < 8) return `only ${scenes.length} scenes`;

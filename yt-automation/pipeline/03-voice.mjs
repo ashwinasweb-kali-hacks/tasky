@@ -1,5 +1,6 @@
 // Step 3: Piper TTS -> audio/ep_N.raw.wav, then FFmpeg pitch + tempo ->
-// audio/ep_N.wav (about 55-60 s; longer voice is sped up to fit 60 s).
+// audio/ep_N.wav. Long stories (town, roblox) aim for about 90 s; the short
+// dark-fact style (zack) is sped up to fit 60 s.
 // Voice pitch by style: zack = deep narrator, town/roblox = pitched up.
 // In dry-run with no Piper, makes a silent track of the estimated length.
 import { spawnSync } from 'node:child_process';
@@ -58,11 +59,19 @@ if (hasPiper && existsSync(model)) {
   throw new Error('Piper is not installed or the model is missing. Set PIPER_BIN and PIPER_MODEL.');
 }
 
-// Fit 60 s and set the character of the voice.
+// Set the character of the voice and the length.
 const rawDur = duration(raw) || 1;
-const fit = rawDur > 60 ? Math.min(1.6, rawDur / 58) : 1;
-const pitch = style === 'zack' ? 0.94 : 1.12;
-const tempo = (style === 'zack' ? 1.02 : 1.08) * fit;
+const longForm = style !== 'zack';
+const pitch = longForm ? 1.08 : 0.94;
+let tempo;
+if (longForm) {
+  // Aim for about 90 s, but stay in a natural range (tempo 0.80 to 1.25).
+  const afterPitch = rawDur / pitch;
+  tempo = Math.min(1.25, Math.max(0.8, afterPitch / 90));
+} else {
+  const fit = rawDur > 60 ? Math.min(1.6, rawDur / 58) : 1;
+  tempo = 1.02 * fit;
+}
 const filters = pitch === 1 ? [] : [`asetrate=22050*${pitch}`, 'aresample=44100'];
 if (tempo !== 1) filters.push(`atempo=${tempo.toFixed(3)}`);
 if (!filters.length) filters.push('anull');
