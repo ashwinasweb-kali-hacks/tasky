@@ -289,3 +289,48 @@ Next:
 1. Watch the first 5–7 private videos, then set `UPLOAD_PRIVACY=public`.
 2. Optionally re-paste `YT_CLIENT_ID` without the line break.
 3. Run the monitor workflow once and check the APK on the phone.
+
+## Session 11 — a longer story with real pictures, all free
+
+I wanted the Shorts to look like the Cash Kali tutorial: about 2 minutes,
+one strange rule in a town, the same cast, a picture for each beat, and a
+title with one emoji. Everything must stay free.
+
+What is built:
+
+- Free pictures: a new Worker route `GET /image?prompt=...` uses Cloudflare
+  Workers AI (`flux-1-schnell`, 4 steps, 1024x1024 JPEG). The free plan gives
+  10,000 Neurons a day. The key header `x-image-key` must match `IMAGE_KEY`
+  (or `TRIGGER_KEY`). I tested it live with `wrangler dev --remote`: one
+  picture in about 2–6 seconds. The NSFW filter is strict, so the pipeline
+  sends a safer prompt again when a picture is refused.
+- `pipeline/captions.mjs`: 2–3 word caption chunks, Anton font, and the
+  prompt builder for scene pictures.
+- `02-script.mjs`: long form 90–110 s, 20–24 lines, fixed `cast` field, a
+  picture on about every 2nd line; `zack` stays short. The title must end
+  with one emoji. Bad scripts are rejected.
+- `04-render.mjs`: fetches the Worker pictures, reuses the last picture with
+  a stronger zoom when a line has no new picture, slow zoom in/out, contrast
+  and vignette, burned Anton captions, a quiet chord music bed, boom and
+  whoosh sounds, loudness at -14 LUFS, 1080x1920.
+- Workflow: downloads the Anton font, adds `IMAGE_URL` and `IMAGE_KEY`
+  (from secret `TRIGGER_KEY`), and has a 25 min timeout.
+
+Checks run: `node --check` on every pipeline file is clean, 23 tests pass in
+`yt-automation` (11 Worker, 6 captions, 6 script/render). A local demo render
+(ep_006, town, 17 scenes, 9 pictures) finished with a 14 MB MP4.
+
+Not tested yet: a real GitHub Actions run with pictures. The user must add
+the GitHub secret `TRIGGER_KEY` (same value as the Worker trigger key).
+Without it the render uses a gradient fallback. The free image quota and a
+full year of 3 videos a day are untested. Render time on the GitHub runner
+is also untested.
+
+Agent wrote all of this session's code, the tests and this entry. I have not
+hand-edited any of it.
+
+Next:
+
+1. Add GitHub secret `TRIGGER_KEY` so scene pictures load in Actions.
+2. Run `yt-short.yml` once by hand and watch the private video.
+3. Watch the first 5–7 private videos, then set `UPLOAD_PRIVACY=public`.
