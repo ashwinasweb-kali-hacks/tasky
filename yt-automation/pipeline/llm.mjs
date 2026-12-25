@@ -55,6 +55,11 @@ export async function askJson(system, user, opts = {}) {
   const models = process.env.LLM_MODEL ? [process.env.LLM_MODEL] : [...DEFAULT_MODELS, ...extra];
   const started = Date.now();
   let lastErr;
+  // Log every skipped model and reason, so a failed run shows what happened.
+  const skip = (msg) => {
+    lastErr = new Error(msg);
+    console.warn(`LLM skip: ${msg.slice(0, 240)}`);
+  };
   for (let pass = 0; pass < 2; pass++) {
     for (const model of models) {
       const left = TOTAL_TIMEOUT_MS - (Date.now() - started);
@@ -75,13 +80,13 @@ export async function askJson(system, user, opts = {}) {
           }),
         });
       } catch (e) {
-        lastErr = new Error(`LLM request failed for ${model}: ${e.message}`);
+        skip(`LLM request failed for ${model}: ${e.message}`);
         continue;
       }
       if (!res.ok) {
-        const msg = `LLM ${res.status}: ${(await res.text()).slice(0, 300)}`;
+        const msg = `LLM ${res.status} from ${model}: ${(await res.text()).slice(0, 200)}`;
         if (RETRY_STATUS.has(res.status)) {
-          lastErr = new Error(msg);
+          skip(msg);
           continue;
         }
         throw new Error(msg);
@@ -90,26 +95,26 @@ export async function askJson(system, user, opts = {}) {
       try {
         out = await res.json();
       } catch (e) {
-        lastErr = new Error(`LLM bad response body from ${model}: ${e.message}`);
+        skip(`LLM bad response body from ${model}: ${e.message}`);
         continue;
       }
       const text = out.choices?.[0]?.message?.content ?? '';
       const m = /\{[\s\S]*\}/.exec(text);
       if (!m) {
-        lastErr = new Error(`LLM did not return JSON (${model}): ` + text.slice(0, 200));
+        skip(`LLM did not return JSON (${model}): ` + text.slice(0, 200));
         continue;
       }
       let data;
       try {
         data = JSON.parse(m[0]);
       } catch (e) {
-        lastErr = new Error(`LLM returned bad JSON (${model}): ${e.message}`);
+        skip(`LLM returned bad JSON (${model}): ${e.message}`);
         continue;
       }
       if (opts.validate) {
         const bad = opts.validate(data);
         if (bad) {
-          lastErr = new Error(`LLM bad answer (${model}): ${bad}`);
+          skip(`LLM bad answer (${model}): ${bad}`);
           continue;
         }
       }
