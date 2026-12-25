@@ -1,0 +1,207 @@
+{
+  "idea": "A player joins a Roblox server where every avatar must stand on the same colored tile; she steps onto a forbidden tile and the map starts deleting itself.",
+  "style": "roblox",
+  "title": "Stand on Your Color Tile 🎮",
+  "description": "A player breaks the color tile rule in a blocky server.\nWatch the map delete itself block by block.",
+  "hashtags": [
+    "#Roblox",
+    "#shorts",
+    "#gaming"
+  ],
+  "thumbnailText": "Color Tile Trap",
+  "cast": "You: young player, brown hair, blue hoodie, curious smile, red sneakers. Leo: 11-year-old boy, spiky black hair, green t-shirt, holding a pickaxe. Nova: 10-year-old girl, purple pigtails, yellow dress, carrying a pink backpack.",
+  "scenes": [
+    {
+      "text": "You join a weird Roblox server today.",
+      "image": "You in your blue hoodie standing in a Roblox lobby with bright neon lights.",
+      "color": [
+        "0x1e1b4b",
+        "0x22c55e"
+      ]
+    },
+    {
+      "text": "A big sign reads: stand on your color now.",
+      "image": "",
+      "color": [
+        "0x0c4a6e",
+        "0xf59e0b"
+      ]
+    },
+    {
+      "text": "Chat says: red tile only, do not move yet.",
+      "image": "A wooden sign standing on grass under soft daylight in a blocky world.",
+      "color": [
+        "0x3b0764",
+        "0xf43f5e"
+      ]
+    },
+    {
+      "text": "Leo stands still on a red square nearby.",
+      "image": "",
+      "color": [
+        "0x052e16",
+        "0x38bdf8"
+      ]
+    },
+    {
+      "text": "Nova waits on a blue square close by.",
+      "image": "Nova in her yellow dress standing on a blue square with bright light.",
+      "color": [
+        "0x1e293b",
+        "0xa855f7"
+      ]
+    },
+    {
+      "text": "The floor glows brightly under every avatar.",
+      "image": "",
+      "color": [
+        "0x1e1b4b",
+        "0x22c55e"
+      ]
+    },
+    {
+      "text": "You step onto a green tile by mistake.",
+      "image": "You in your blue hoodie stepping onto a green square tile in daylight.",
+      "color": [
+        "0x0c4a6e",
+        "0xf59e0b"
+      ]
+    },
+    {
+      "text": "A loud siren sounds across the whole map.",
+      "image": "",
+      "color": [
+        "0x3b0764",
+        "0xf43f5e"
+      ]
+    },
+    {
+      "text": "Tiles under Leo start vanishing block by block.",
+      "image": "Leo in his green t-shirt watching red tiles vanish under bright studio light.",
+      "color": [
+        "0x052e16",
+        "0x38bdf8"
+      ]
+    },
+    {
+      "text": "Nova jumps but her blue tile disappears fast.",
+      "image": "",
+      "color": [
+        "0x1e293b",
+        "0xa855f7"
+      ]
+    },
+    {
+      "text": "The map deletes itself piece by piece now.",
+      "image": "A blocky map breaking into pieces under bright white sky light above.",
+      "color": [
+        "0x1e1b4b",
+        "0x22c55e"
+      ]
+    },
+    {
+      "text": "You fall through empty white space all alone.",
+      "image": "",
+      "color": [
+        "0x0c4a6e",
+        "0xf59e0b"
+      ]
+    },
+    {
+      "text": "Leo waves from a floating red square high up.",
+      "image": "Leo in his green t-shirt waving from a floating red square high up.",
+      "color": [
+        "0x3b0764",
+        "0xf43f5e"
+      ]
+    },
+    {
+      "text": "Nova lands safely on a blue platform below.",
+      "image": "",
+      "color": [
+        "0x052e16",
+        "0x38bdf8"
+      ]
+    },
+    {
+      "text": "You respawn at the wooden start door inside.",
+      "image": "You in your blue hoodie standing at a wooden door inside a bright room.",
+      "color": [
+        "0x1e293b",
+        "0xa855f7"
+      ]
+    },
+    {
+      "text": "The sign still says: stand on your color now.",
+      "image": "",
+      "color": [
+        "0x1e1b4b",
+        "0x22c55e"
+      ]
+    },
+    {
+      "text": "You look down at your own feet again.",
+      "image": "You in your blue hoodie looking down at your own feet on grass.",
+      "color": [
+        "0x0c4a6e",
+        "0xf59e0b"
+      ]
+    },
+    {
+      "text": "A new chat message reads: try green today?",
+      "image": "",
+      "color": [
+        "0x3b0764",
+        "0xf43f5e"
+      ]
+    },
+    {
+      "text": "You hesitate at the forbidden green tile now.",
+      "image": "You in your blue hoodie hesitating beside a green forbidden tile in daylight.",
+      "color": [
+        "0x052e16",
+        "0x38bdf8"
+      ]
+    },
+    {
+      "text": "The server resets with a soft chime sound.",
+      "image": "",
+      "color": [
+        "0x1e293b",
+        "0xa855f7"
+      ]
+    },
+    {
+      "text": "You step back onto the red tile again.",
+      "image": "You in your blue hoodie stepping back onto a red square tile.",
+      "color": [
+        "0x1e1b4b",
+        "0x22c55e"
+      ]
+    },
+    {
+      "text": "Everything looks exactly like the very start.",
+      "image": "",
+      "color": [
+        "0x0c4a6e",
+        "0xf59e0b"
+      ]
+    },
+    {
+      "text": "You see the same big sign again.",
+      "image": "A big wooden sign standing on grass under soft daylight in a blocky world.",
+      "color": [
+        "0x3b0764",
+        "0xf43f5e"
+      ]
+    },
+    {
+      "text": "You join a weird Roblox server today.",
+      "image": "",
+      "color": [
+        "0x052e16",
+        "0x38bdf8"
+      ]
+    }
+  ]
+}
