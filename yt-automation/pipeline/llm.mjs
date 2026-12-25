@@ -2,22 +2,45 @@
 // OpenRouter free models, Groq, Google AI Studio (OpenAI-compatible endpoint).
 // Env: LLM_API_KEY, LLM_BASE_URL, LLM_MODEL.
 
-// Free OpenRouter model slugs change often and get rate-limited. Try these in order when LLM_MODEL is not set.
+// Free OpenRouter model slugs change often and get rate-limited. Try these in
+// order when LLM_MODEL is not set. Slugs that no longer exist get a 400 and the
+// next model is tried. Extra live free models from /models are added at the end.
 export const DEFAULT_MODELS = [
   'openrouter/free',
   'google/gemma-4-31b-it:free',
   'z-ai/glm-5.3:free',
-  'nvidia/nemotron-3-super-vl:free',
+  'nvidia/nemotron-3.5-super-vl:free',
+  'nvidia/nemotron-3.5-lightning:free',
+  'google/gemma-4-26b-a4b-it:free',
+  'prime-intellect/intellect-4:free',
+  'particle-ai/particle-1:free',
 ];
 
 // Status codes where another model or a short wait can help.
-const RETRY_STATUS = new Set([404, 429, 500, 502, 503, 504]);
+// 400 includes "model is not a valid model ID" for a free slug that was removed.
+const RETRY_STATUS = new Set([400, 404, 429, 500, 502, 503, 504]);
 // A slow free model must not hang the job. Limits per askJson call.
 const REQUEST_TIMEOUT_MS = 180000;
 const TOTAL_TIMEOUT_MS = 300000;
+const MODELS_TIMEOUT_MS = 10000;
 
 export function llmConfigured() {
   return Boolean(process.env.LLM_API_KEY);
+}
+
+// Best effort: ask OpenRouter for the free models that exist right now.
+async function liveFreeModels(base) {
+  if (!/openrouter\.ai/.test(base)) return [];
+  try {
+    const res = await fetch(`${base}/models`, { signal: AbortSignal.timeout(MODELS_TIMEOUT_MS) });
+    if (!res.ok) return [];
+    const j = await res.json();
+    return (j.data || [])
+      .map((m) => m?.id)
+      .filter((id) => typeof id === 'string' && id.endsWith(':free'));
+  } catch {
+    return [];
+  }
 }
 
 // opts.validate(data) can return an error text; the model answer is then skipped
@@ -26,7 +49,9 @@ export async function askJson(system, user, opts = {}) {
   const key = process.env.LLM_API_KEY;
   if (!key) throw new Error('LLM_API_KEY is not set');
   const base = (process.env.LLM_BASE_URL || 'https://openrouter.ai/api/v1').replace(/\/$/, '');
-  const models = process.env.LLM_MODEL ? [process.env.LLM_MODEL] : DEFAULT_MODELS;
+  const live = await liveFreeModels(base);
+  const extra = live.filter((id) => !DEFAULT_MODELS.includes(id));
+  const models = process.env.LLM_MODEL ? [process.env.LLM_MODEL] : [...DEFAULT_MODELS, ...extra];
   const started = Date.now();
   let lastErr;
   for (let pass = 0; pass < 2; pass++) {

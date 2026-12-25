@@ -329,6 +329,12 @@ is also untested.
 Agent wrote all of this session's code, the tests and this entry. I have not
 hand-edited any of it.
 
+Follow-up the same day: runs 24–27 (scheduled) failed in `02-script.mjs`.
+The free model `nvidia/nemotron-3-super-vl:free` is gone, and a 400 answer
+stopped the run instead of trying the next model. `llm.mjs` now tries the
+current free models, adds the live `:free` list from OpenRouter at the end,
+and moves to the next model on a 400 too. A mock test showed the failover.
+
 Next:
 
 1. Add GitHub secret `TRIGGER_KEY` so scene pictures load in Actions.
